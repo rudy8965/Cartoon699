@@ -1,0 +1,41 @@
+{
+ "judul": "Surat Dari Dimas",
+ "musik": "ceria",
+ "kostum": {"Raka": "B", "Dimas": "B"},
+ "scene": [
+  {"lokasi": "SK1", "waktu": "pagi",
+   "tokoh": [{"nama": "Raka", "pos": [-0.55, 0.3], "emosi": "malas"}, {"nama": "Dimas", "pos": [0.3, -6.5], "emosi": "semangat"}],
+   "aksi": [
+    {"t": 0.0, "tokoh": "Dimas", "jenis": "lari", "ke": [0.6, 0.2], "hadap": "Raka"},
+    {"t": "b2+0.3", "tokoh": "Dimas", "jenis": "mohon"},
+    {"t": "b3", "tokoh": "Raka", "jenis": "kaget"}],
+   "baris": [
+    {"no": 1, "tokoh": "Raka", "jenis": "narasi", "teks": "Pagi itu Dimas lari kayak dikejar utang."},
+    {"no": 2, "tokoh": "Dimas", "teks": "Ka, jangan marah ya. Nama lo udah gue daftarin.", "emosi": "gugup"},
+    {"no": 3, "tokoh": "Raka", "teks": "Daftar apa, Dim?", "emosi": "kaget"}]},
+  {"lokasi": "SK2",
+   "tokoh": [{"nama": "Bu Euis", "pos": [-0.6, -0.2]}, {"nama": "Raka", "pos": [0.55, 0.2], "emosi": "gugup"}],
+   "benda": [{"id": "surat", "jenis": "kertas", "di": "Bu Euis:kanan"}],
+   "aksi": [
+    {"t": "b4+1.2", "tokoh": "Bu Euis", "jenis": "beri", "ke": "Raka", "benda": "surat"},
+    {"t": "b5", "tokoh": "Raka", "jenis": "lihat", "ke": "surat"},
+    {"t": "b6+0.3", "tokoh": "Bu Euis", "jenis": "acungkan"}],
+   "baris": [
+    {"no": 4, "tokoh": "Bu Euis", "teks": "Raka, ini suratnya. Kamu wakil kelas lomba menari.", "emosi": "tegas"},
+    {"no": 5, "tokoh": "Raka", "teks": "Menari, Bu? Saya jalan aja sering nabrak.", "emosi": "takut"},
+    {"no": 6, "tokoh": "Bu Euis", "teks": "Justru itu. Biar penontonnya terhibur.", "emosi": "senang"}]},
+  {"lokasi": "GG1", "waktu": "sore",
+   "tokoh": [{"nama": "Raka", "pos": [-0.5, -3.6], "emosi": "sedih"}, {"nama": "Dimas", "pos": [0.5, -3.9], "emosi": "senang"}],
+   "benda": [{"id": "surat", "jenis": "kertas", "di": "Raka:kiri"}],
+   "aksi": [
+    {"t": 0.0, "tokoh": "Raka", "jenis": "jalan", "ke": [-0.5, 0.4]},
+    {"t": 0.1, "tokoh": "Dimas", "jenis": "jalan", "ke": [0.5, 0.3]},
+    {"t": "b8+0.2", "tokoh": "Raka", "jenis": "marah"},
+    {"t": "b9e", "tokoh": "Dimas", "jenis": "lari", "ke": [2.6, 1.6], "terus": true}],
+   "baris": [
+    {"no": 7, "tokoh": "Dimas", "teks": "Tenang, Ka. Hadiahnya seblak setahun.", "emosi": "semangat"},
+    {"no": 8, "tokoh": "Raka", "teks": "Terus kenapa bukan lo aja yang ikut?", "emosi": "marah"},
+    {"no": 9, "tokoh": "Dimas", "teks": "Gue kan jurinya!", "emosi": "licik"}],
+   "jeda_akhir": 1.5}
+ ]
+}

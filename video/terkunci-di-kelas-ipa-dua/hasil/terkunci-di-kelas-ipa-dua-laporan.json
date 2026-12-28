@@ -1,0 +1,219 @@
+{
+ "berkas": "hasil/terkunci-di-kelas-ipa-dua.mp4",
+ "status": "FINAL",
+ "durasi_detik": 161.27,
+ "resolusi": "1080x1920",
+ "fps": "30/1",
+ "jumlah_scene": 19,
+ "pemeriksaan": {
+  "geser_kaki_saat_menapak_m": 0.0,
+  "perpindahan_jalan_lari": 14,
+  "mulut_bergerak_tanpa_suara_frame": 0,
+  "mulut_hanya_saat_bersuara_persen": 100.0,
+  "tokoh_diam_lebih_2_detik": [],
+  "baris_tanpa_audio": [],
+  "jumlah_shot": 57,
+  "shot_kamera_diam_persen": 21,
+  "ukuran_shot": [
+   "CU",
+   "MCU",
+   "MS",
+   "OTS",
+   "WS"
+  ],
+  "frame_beku_persen": 0.0,
+  "catatan": [],
+  "lulus": true,
+  "selisih_audio_video_detik": 0.009
+ },
+ "scene": [
+  {
+   "no": 1,
+   "lokasi": "SK1",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 7.47,
+   "shot": 2
+  },
+  {
+   "no": 2,
+   "lokasi": "SK1",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 6.57,
+   "shot": 3
+  },
+  {
+   "no": 3,
+   "lokasi": "SK1",
+   "tokoh": [
+    "Raka",
+    "Dimas",
+    "Pak Darto"
+   ],
+   "detik": 8.87,
+   "shot": 4
+  },
+  {
+   "no": 4,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 7.37,
+   "shot": 3
+  },
+  {
+   "no": 5,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 6.03,
+   "shot": 3
+  },
+  {
+   "no": 6,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 6.27,
+   "shot": 2
+  },
+  {
+   "no": 7,
+   "lokasi": "SK1",
+   "tokoh": [
+    "Pak Darto"
+   ],
+   "detik": 3.4,
+   "shot": 1
+  },
+  {
+   "no": 8,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 6.37,
+   "shot": 3
+  },
+  {
+   "no": 9,
+   "lokasi": "SK4",
+   "tokoh": [
+    "Pak Darto"
+   ],
+   "detik": 12.03,
+   "shot": 2
+  },
+  {
+   "no": 10,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 8.93,
+   "shot": 4
+  },
+  {
+   "no": 11,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 9.37,
+   "shot": 4
+  },
+  {
+   "no": 12,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 11.37,
+   "shot": 4
+  },
+  {
+   "no": 13,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 5.7,
+   "shot": 2
+  },
+  {
+   "no": 14,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Dimas",
+    "Raka"
+   ],
+   "detik": 15.07,
+   "shot": 5
+  },
+  {
+   "no": 15,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Dimas",
+    "Raka"
+   ],
+   "detik": 14.53,
+   "shot": 5
+  },
+  {
+   "no": 16,
+   "lokasi": "SK4",
+   "tokoh": [
+    "Pak Darto"
+   ],
+   "detik": 4.47,
+   "shot": 2
+  },
+  {
+   "no": 17,
+   "lokasi": "SK1",
+   "tokoh": [
+    "Pak Darto"
+   ],
+   "detik": 2.4,
+   "shot": 1
+  },
+  {
+   "no": 18,
+   "lokasi": "SK3",
+   "tokoh": [
+    "Raka",
+    "Dimas",
+    "Pak Darto"
+   ],
+   "detik": 12.3,
+   "shot": 5
+  },
+  {
+   "no": 19,
+   "lokasi": "SK1",
+   "tokoh": [
+    "Raka",
+    "Dimas"
+   ],
+   "detik": 12.77,
+   "shot": 2
+  }
+ ]
+}

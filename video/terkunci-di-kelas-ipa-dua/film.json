@@ -1,0 +1,2157 @@
+{
+ "judul": "Terkunci di Kelas IPA Dua",
+ "musik": "ceria",
+ "kostum": {
+  "Raka": "B",
+  "Dimas": "B",
+  "Pak Darto": "A"
+ },
+ "scene": [
+  {
+   "lokasi": "SK1",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      -0.75,
+      -4.0
+     ],
+     "emosi": "kesal"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      0.85,
+      -4.6
+     ],
+     "emosi": "kesal"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.0,
+     "tokoh": "Raka",
+     "jalan": 1,
+     "jenis": "jalan",
+     "ke": [
+      -0.8,
+      0.3
+     ],
+     "hadap": "kamera"
+    },
+    {
+     "t": 0.2,
+     "tokoh": "Dimas",
+     "jenis": "jalan",
+     "ke": [
+      0.9,
+      0.1
+     ],
+     "hadap": "kamera"
+    },
+    {
+     "t": "b1+1.2",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "Dimas"
+    },
+    {
+     "t": "b1+1.6",
+     "tokoh": "Raka",
+     "jenis": "buang_muka"
+    },
+    {
+     "t": "b1+2.0",
+     "tokoh": "Dimas",
+     "jenis": "buang_muka"
+    }
+   ],
+   "baris": [
+    {
+     "no": 1,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Gue sama Dimas udah tiga hari nggak ngomong. Gara-gara sepatu bola.",
+     "emosi": "datar",
+     "audio": "01_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_out"
+    },
+    {
+     "t": "b1+2.6",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_in"
+    }
+   ],
+   "jeda_akhir": 0.4
+  },
+  {
+   "lokasi": "SK1",
+   "waktu": "kenangan",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      -0.5,
+      0.2
+     ],
+     "emosi": "senang",
+     "hadap": "Dimas"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      0.55,
+      0.1
+     ],
+     "emosi": "malu",
+     "hadap": "Raka"
+    }
+   ],
+   "benda": [
+    {
+     "id": "sepatu",
+     "jenis": "sepatu",
+     "di": "Dimas:kanan"
+    }
+   ],
+   "aksi": [
+    {
+     "t": "b2+0.3",
+     "tokoh": "Dimas",
+     "jenis": "beri",
+     "ke": "Raka",
+     "benda": "sepatu"
+    },
+    {
+     "t": "b2+1.3",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "sepatu"
+    },
+    {
+     "t": "b2+2.4",
+     "tokoh": "Raka",
+     "jenis": "emosi",
+     "nilai": "kaget"
+    },
+    {
+     "t": "b2+2.6",
+     "tokoh": "Raka",
+     "jenis": "kaget"
+    },
+    {
+     "t": "b2+3.2",
+     "tokoh": "Dimas",
+     "jenis": "garuk"
+    },
+    {
+     "t": 0.1,
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b2+1.8",
+     "tokoh": "Dimas",
+     "jenis": "angguk"
+    },
+    {
+     "t": "b2e+0.1",
+     "tokoh": "Dimas",
+     "jenis": "buang_muka"
+    }
+   ],
+   "baris": [
+    {
+     "no": 2,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Dia pinjem tanpa bilang. Baliknya, solnya mangap kayak buaya.",
+     "emosi": "kesal",
+     "audio": "02_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "diam"
+    },
+    {
+     "t": "b2+2.0",
+     "shot": "MCU",
+     "target": "Raka",
+     "gerak": "dolly_in",
+     "tinggi": 18
+    },
+    {
+     "t": "b2+3.6",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_out"
+    }
+   ],
+   "jeda_akhir": 0.5
+  },
+  {
+   "lokasi": "SK1",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      -0.9,
+      0.3
+     ],
+     "emosi": "kesal",
+     "hadap": 40
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      0.9,
+      0.2
+     ],
+     "emosi": "kesal",
+     "hadap": -40
+    },
+    {
+     "nama": "Pak Darto",
+     "pos": [
+      0.1,
+      -4.2
+     ],
+     "emosi": "tegas"
+    }
+   ],
+   "benda": [
+    {
+     "id": "papan",
+     "jenis": "buku",
+     "warna": "#6E4220",
+     "di": "Pak Darto:kiri"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.0,
+     "tokoh": "Pak Darto",
+     "jenis": "jalan",
+     "ke": [
+      0.0,
+      -0.9
+     ],
+     "hadap": "kamera"
+    },
+    {
+     "t": "b3+0.2",
+     "tokoh": "Pak Darto",
+     "jenis": "tunjuk"
+    },
+    {
+     "t": "b3e+0.2",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "Dimas"
+    },
+    {
+     "t": "b3e+0.3",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b3e+0.9",
+     "tokoh": "Raka",
+     "jenis": "buang_muka"
+    },
+    {
+     "t": "b3e+1.0",
+     "tokoh": "Dimas",
+     "jenis": "buang_muka"
+    },
+    {
+     "t": 0.8,
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "Pak Darto"
+    },
+    {
+     "t": "b3+1.4",
+     "tokoh": "Raka",
+     "jenis": "garuk"
+    },
+    {
+     "t": "b3+2.6",
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": 0.6,
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Pak Darto"
+    },
+    {
+     "t": "b3+0.8",
+     "tokoh": "Dimas",
+     "jenis": "angguk"
+    },
+    {
+     "t": "b3e+1.6",
+     "tokoh": "Dimas",
+     "jenis": "garuk"
+    }
+   ],
+   "baris": [
+    {
+     "no": 3,
+     "tokoh": "Pak Darto",
+     "jenis": "dialog",
+     "teks": "Raka, Dimas. Kalian berdua piket kelas IPA dua. Sekarang.",
+     "emosi": "tegas",
+     "mulai": 1.8,
+     "audio": "03_DARTO.wav"
+    }
+   ],
+   "jeda_akhir": 1.6
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      1.9,
+      -0.6
+     ],
+     "emosi": "pasrah"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      2.2,
+      -0.2
+     ],
+     "emosi": "malas"
+    }
+   ],
+   "benda": [
+    {
+     "id": "s1",
+     "jenis": "sampah",
+     "di": [
+      -0.6,
+      0,
+      0.4
+     ]
+    },
+    {
+     "id": "s2",
+     "jenis": "sampah",
+     "di": [
+      0.5,
+      0,
+      -0.3
+     ]
+    },
+    {
+     "id": "s3",
+     "jenis": "sampah",
+     "di": [
+      0.1,
+      0,
+      0.9
+     ]
+    },
+    {
+     "id": "s4",
+     "jenis": "sampah",
+     "di": [
+      -1.1,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "id": "s5",
+     "jenis": "sampah",
+     "di": [
+      1.0,
+      0,
+      0.6
+     ]
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.3,
+     "tokoh": "Raka",
+     "jenis": "jalan",
+     "ke": [
+      0.6,
+      -0.2
+     ],
+     "hadap": "kamera"
+    },
+    {
+     "t": 0.6,
+     "tokoh": "Dimas",
+     "jenis": "jalan",
+     "ke": [
+      1.3,
+      0.3
+     ],
+     "hadap": "kamera"
+    },
+    {
+     "t": "b4+2.6",
+     "tokoh": "Raka",
+     "jenis": "tepuk_dahi"
+    },
+    {
+     "t": "b4+4.2",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "Dimas"
+    }
+   ],
+   "baris": [
+    {
+     "no": 4,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Dari semua kelas, ini yang paling jorok. Dan dari semua orang, dia.",
+     "emosi": "pasrah",
+     "mulai": 0.8,
+     "audio": "04_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "pan_kiri",
+     "tinggi": 25
+    },
+    {
+     "t": "b4+2.2",
+     "shot": "MS",
+     "target": "Raka",
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b4+4.3",
+     "shot": "MCU",
+     "target": "Dimas",
+     "gerak": "diam"
+    }
+   ],
+   "jeda_akhir": 0.4
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.6,
+      -0.2
+     ],
+     "emosi": "kesal",
+     "hadap": "Dimas"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.6,
+      0.3
+     ],
+     "emosi": "kesal",
+     "hadap": "Raka"
+    }
+   ],
+   "benda": [
+    {
+     "id": "sapu1",
+     "jenis": "sapu",
+     "di": [
+      -1.1,
+      0,
+      -0.2
+     ]
+    },
+    {
+     "id": "sapu2",
+     "jenis": "sapu",
+     "di": [
+      1.1,
+      0,
+      0.0
+     ]
+    },
+    {
+     "id": "s1",
+     "jenis": "sampah",
+     "di": [
+      0.0,
+      0,
+      0.9
+     ]
+    },
+    {
+     "id": "s2",
+     "jenis": "sampah",
+     "di": [
+      -1.0,
+      0,
+      0.8
+     ]
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.2,
+     "tokoh": "Dimas",
+     "jenis": "ambil",
+     "benda": "sapu1"
+    },
+    {
+     "t": "b5+1.2",
+     "tokoh": "Dimas",
+     "jenis": "tunjuk"
+    },
+    {
+     "t": "b6-0.4",
+     "tokoh": "Raka",
+     "jenis": "ambil",
+     "benda": "sapu2"
+    },
+    {
+     "t": "b6e+0.1",
+     "tokoh": "Raka",
+     "jenis": "hadap",
+     "ke": 160
+    }
+   ],
+   "baris": [
+    {
+     "no": 5,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Gue sapu yang kiri. Lo jangan nyebrang garis.",
+     "emosi": "kesal",
+     "ke": "Raka",
+     "mulai": 0.9,
+     "audio": "05_DIMAS.wav"
+    },
+    {
+     "no": 6,
+     "tokoh": "Raka",
+     "jenis": "dialog",
+     "teks": "Siapa juga yang mau nyebrang.",
+     "emosi": "kesal",
+     "ke": "Dimas",
+     "audio": "06_RAKA.wav"
+    }
+   ],
+   "jeda_akhir": 0.8
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.75,
+      0.0
+     ],
+     "emosi": "kesal",
+     "hadap": 100
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.75,
+      0.2
+     ],
+     "emosi": "kesal",
+     "hadap": -100
+    }
+   ],
+   "benda": [
+    {
+     "id": "sapu1",
+     "jenis": "sapu",
+     "di": "Dimas:kanan"
+    },
+    {
+     "id": "sapu2",
+     "jenis": "sapu",
+     "di": "Raka:kanan"
+    },
+    {
+     "id": "s1",
+     "jenis": "sampah",
+     "di": [
+      1.2,
+      0,
+      0.5
+     ]
+    },
+    {
+     "id": "s2",
+     "jenis": "sampah",
+     "di": [
+      -1.2,
+      0,
+      0.6
+     ]
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.2,
+     "tokoh": "Raka",
+     "jenis": "menyapu"
+    },
+    {
+     "t": 0.3,
+     "tokoh": "Dimas",
+     "jenis": "menyapu"
+    },
+    {
+     "t": "b7+1.6",
+     "tokoh": "Raka",
+     "jenis": "menyapu"
+    },
+    {
+     "t": "b7+1.8",
+     "tokoh": "Dimas",
+     "jenis": "menyapu"
+    },
+    {
+     "t": "b7+3.4",
+     "tokoh": "Raka",
+     "jenis": "menyapu"
+    },
+    {
+     "t": "b7+3.5",
+     "tokoh": "Dimas",
+     "jenis": "menyapu"
+    }
+   ],
+   "suara": [
+    {
+     "t": 0.2,
+     "jenis": "sapu"
+    },
+    {
+     "t": "b7+2.6",
+     "jenis": "sapu"
+    }
+   ],
+   "baris": [
+    {
+     "no": 7,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Kami nyapu saling membelakangi. Hening. Cuma bunyi sapu.",
+     "emosi": "datar",
+     "audio": "07_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "crane",
+     "tinggi": 30
+    },
+    {
+     "t": "b7+2.4",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_in"
+    }
+   ],
+   "jeda_akhir": 0.5
+  },
+  {
+   "lokasi": "SK1",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Pak Darto",
+     "pos": [
+      0.6,
+      -2.4
+     ],
+     "emosi": "santai"
+    }
+   ],
+   "benda": [
+    {
+     "id": "kunci",
+     "jenis": "kunci",
+     "di": "Pak Darto:kanan"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.0,
+     "tokoh": "Pak Darto",
+     "jenis": "jalan",
+     "ke": [
+      -1.5,
+      -6.6
+     ],
+     "hadap": -90
+    },
+    {
+     "t": 2.2,
+     "tokoh": "Pak Darto",
+     "jenis": "tekan"
+    }
+   ],
+   "suara": [
+    {
+     "t": 2.0,
+     "jenis": "tutup_pintu"
+    },
+    {
+     "t": 2.4,
+     "jenis": "kunci"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": "Pak Darto",
+     "gerak": "ikuti",
+     "sudut": 0
+    }
+   ],
+   "durasi": 3.4
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.75,
+      0.0
+     ],
+     "emosi": "datar",
+     "hadap": 100
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.75,
+      0.2
+     ],
+     "emosi": "curiga",
+     "hadap": -100
+    }
+   ],
+   "benda": [
+    {
+     "id": "sapu1",
+     "jenis": "sapu",
+     "di": "Dimas:kanan"
+    },
+    {
+     "id": "sapu2",
+     "jenis": "sapu",
+     "di": "Raka:kanan"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.1,
+     "tokoh": "Dimas",
+     "jenis": "hadap",
+     "ke": 70
+    },
+    {
+     "t": 0.3,
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": [
+      3.5,
+      1.2,
+      -0.9
+     ]
+    },
+    {
+     "t": "b9-0.3",
+     "tokoh": "Raka",
+     "jenis": "taruh",
+     "benda": "sapu2",
+     "di": [
+      0.9,
+      0,
+      0.3
+     ]
+    },
+    {
+     "t": "b9",
+     "tokoh": "Raka",
+     "jenis": "lari",
+     "ke": [
+      1.5,
+      -0.7
+     ],
+     "hadap": 90
+    },
+    {
+     "t": "b9+1.0",
+     "tokoh": "Raka",
+     "jenis": "marah",
+     "kuat": 1.2
+    }
+   ],
+   "suara": [
+    {
+     "t": "b9+1.0",
+     "jenis": "gedor"
+    }
+   ],
+   "baris": [
+    {
+     "no": 8,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Eh. Itu bunyi kunci, kan?",
+     "emosi": "curiga",
+     "ke": "Raka",
+     "mulai": 0.5,
+     "audio": "08_DIMAS.wav"
+    },
+    {
+     "no": 9,
+     "tokoh": "Raka",
+     "jenis": "dialog",
+     "teks": "Pak Darto! Pak! Masih ada orang!",
+     "emosi": "panik",
+     "jeda": 0.4,
+     "audio": "09_RAKA.wav"
+    }
+   ],
+   "jeda_akhir": 0.8
+  },
+  {
+   "lokasi": "SK4",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Pak Darto",
+     "pos": [
+      0.55,
+      -0.95
+     ],
+     "duduk": true,
+     "hadap": "kamera",
+     "emosi": "datar"
+    }
+   ],
+   "aksi": [
+    {
+     "t": "b11-0.9",
+     "tokoh": "Pak Darto",
+     "jenis": "tekan"
+    },
+    {
+     "t": "b11e+0.2",
+     "tokoh": "Pak Darto",
+     "jenis": "angguk"
+    },
+    {
+     "t": 0.6,
+     "tokoh": "Pak Darto",
+     "jenis": "lihat",
+     "ke": "kamera"
+    },
+    {
+     "t": "b10+1.2",
+     "tokoh": "Pak Darto",
+     "jenis": "garuk"
+    },
+    {
+     "t": "b10+3.2",
+     "tokoh": "Pak Darto",
+     "jenis": "angguk"
+    }
+   ],
+   "suara": [
+    {
+     "t": "b11-1.4",
+     "jenis": "toa"
+    }
+   ],
+   "baris": [
+    {
+     "no": 10,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Yang bunyi malah toa sekolah. Suara Pak Darto, datar seperti biasa.",
+     "emosi": "bingung",
+     "jeda": 1.5,
+     "audio": "10_RAKA.wav"
+    },
+    {
+     "no": 11,
+     "tokoh": "Pak Darto",
+     "jenis": "dialog",
+     "teks": "Pengumuman. Semua kelas sudah dikunci. Selamat sore.",
+     "emosi": "datar",
+     "audio": "11_DARTO.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": "Pak Darto",
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b11-0.9",
+     "shot": "MCU",
+     "target": "Pak Darto",
+     "gerak": "diam",
+     "sudut": 20
+    }
+   ],
+   "jeda_akhir": 0.4
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.55,
+      -0.1
+     ],
+     "emosi": "kaget",
+     "hadap": "Dimas"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.6,
+      0.3
+     ],
+     "emosi": "takut",
+     "hadap": "Raka"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.0,
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": [
+      0.0,
+      2.9,
+      -2.3
+     ]
+    },
+    {
+     "t": 0.0,
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": [
+      0.0,
+      2.9,
+      -2.3
+     ]
+    },
+    {
+     "t": "b12",
+     "tokoh": "Dimas",
+     "jenis": "ke_dada",
+     "kuat": 1.2
+    },
+    {
+     "t": "b12+0.2",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b13",
+     "tokoh": "Raka",
+     "jenis": "emosi",
+     "nilai": "malas"
+    },
+    {
+     "t": "b13+3.0",
+     "tokoh": "Raka",
+     "jenis": "geleng"
+    }
+   ],
+   "baris": [
+    {
+     "no": 12,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Kita nginep di sini? Gue belum makan, Rak!",
+     "emosi": "takut",
+     "ke": "Raka",
+     "mulai": 1.2,
+     "audio": "12_DIMAS.wav"
+    },
+    {
+     "no": 13,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Itu kalimat pertamanya ke gue dalam tiga hari. Isinya soal makan.",
+     "emosi": "malas",
+     "audio": "13_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "tilt_atas",
+     "sudut": 0
+    },
+    {
+     "t": "b12",
+     "shot": "MCU",
+     "target": "Dimas",
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b13",
+     "shot": "CU",
+     "target": "Raka",
+     "gerak": "diam"
+    },
+    {
+     "t": "b13+2.6",
+     "shot": "OTS",
+     "target": "Raka",
+     "dari": "Dimas",
+     "gerak": "dolly_in"
+    }
+   ],
+   "jeda_akhir": 0.6
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.55,
+      -0.1
+     ],
+     "emosi": "pasrah"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.6,
+      0.3
+     ],
+     "emosi": "bingung"
+    }
+   ],
+   "benda": [
+    {
+     "id": "hp",
+     "jenis": "hp",
+     "warna": "#151515",
+     "di": "Raka:kanan"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.2,
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "hp"
+    },
+    {
+     "t": "b14+0.5",
+     "tokoh": "Raka",
+     "jenis": "geleng"
+    },
+    {
+     "t": "b14+2.4",
+     "tokoh": "Dimas",
+     "jenis": "garuk"
+    },
+    {
+     "t": "b14+2.6",
+     "tokoh": "Dimas",
+     "jenis": "angkat_bahu"
+    },
+    {
+     "t": "b14e+0.1",
+     "tokoh": "Raka",
+     "jenis": "taruh",
+     "benda": "hp",
+     "di": [
+      0.9,
+      0.73,
+      0.45
+     ]
+    },
+    {
+     "t": "b15-0.6",
+     "tokoh": "Raka",
+     "jenis": "jalan",
+     "ke": [
+      -1.45,
+      -0.7
+     ],
+     "hadap": -90
+    },
+    {
+     "t": "b15+0.6",
+     "tokoh": "Raka",
+     "jenis": "tekan"
+    },
+    {
+     "t": "b15+1.9",
+     "tokoh": "Raka",
+     "jenis": "marah"
+    },
+    {
+     "t": "b14+0.6",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b15",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b15+0.6",
+     "tokoh": "Dimas",
+     "jenis": "pikir"
+    },
+    {
+     "t": 0.4,
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "hp"
+    },
+    {
+     "t": "b14e+0.3",
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b15+1.8",
+     "tokoh": "Dimas",
+     "jenis": "geleng"
+    }
+   ],
+   "suara": [
+    {
+     "t": "b15+0.7",
+     "jenis": "ketuk"
+    },
+    {
+     "t": "b15+1.1",
+     "jenis": "ketuk"
+    }
+   ],
+   "baris": [
+    {
+     "no": 14,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "HP gue mati. HP Dimas ketinggalan di rumah.",
+     "emosi": "pasrah",
+     "jeda": 1.2,
+     "audio": "14_RAKA.wav"
+    },
+    {
+     "no": 15,
+     "tokoh": "Raka",
+     "jenis": "dialog",
+     "teks": "Jendela kekunci semua. Pintu juga.",
+     "emosi": "kesal",
+     "ke": "Dimas",
+     "audio": "15_RAKA.wav"
+    }
+   ],
+   "jeda_akhir": 0.6,
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_in",
+     "sudut": 0
+    },
+    {
+     "t": "b14+2.2",
+     "shot": "MCU",
+     "target": "Dimas",
+     "gerak": "diam"
+    },
+    {
+     "t": "b15-0.6",
+     "shot": "WS",
+     "target": "Raka",
+     "gerak": "ikuti",
+     "sudut": 15
+    },
+    {
+     "t": "b15+1.6",
+     "shot": "MCU",
+     "target": "Raka",
+     "gerak": "dolly_in",
+     "sudut": -35
+    }
+   ]
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.4,
+      -0.6
+     ],
+     "emosi": "kesal",
+     "hadap": "Dimas"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.5,
+      0.4
+     ],
+     "emosi": "yakin",
+     "hadap": "Raka"
+    }
+   ],
+   "aksi": [
+    {
+     "t": "b16+1.4",
+     "tokoh": "Dimas",
+     "jenis": "acungkan"
+    },
+    {
+     "t": "b17",
+     "tokoh": "Raka",
+     "jenis": "jalan",
+     "ke": [
+      1.35,
+      -0.6
+     ],
+     "hadap": 90
+    },
+    {
+     "t": "b17+0.2",
+     "tokoh": "Dimas",
+     "jenis": "jalan",
+     "ke": [
+      0.2,
+      -0.3
+     ],
+     "hadap": 90
+    },
+    {
+     "t": "b18",
+     "tokoh": "Raka",
+     "jenis": "sorak",
+     "kuat": 1.1
+    },
+    {
+     "t": "b19",
+     "tokoh": "Dimas",
+     "jenis": "sorak",
+     "kuat": 1.1
+    },
+    {
+     "t": "b16+1.0",
+     "tokoh": "Raka",
+     "jenis": "angkat_bahu"
+    },
+    {
+     "t": "b17+1.9",
+     "tokoh": "Raka",
+     "jenis": "buang_muka"
+    },
+    {
+     "t": "b17+2.2",
+     "tokoh": "Dimas",
+     "jenis": "garuk"
+    },
+    {
+     "t": "b19e+0.2",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b19e+0.3",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "Dimas"
+    }
+   ],
+   "baris": [
+    {
+     "no": 16,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Ya udah, kita teriak bareng. Hitungan tiga.",
+     "emosi": "yakin",
+     "ke": "Raka",
+     "mulai": 0.4,
+     "audio": "16_DIMAS.wav"
+    },
+    {
+     "no": 17,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Tapi kami masih gengsi. Jadi teriaknya gantian.",
+     "emosi": "malu",
+     "jeda": 0.5,
+     "audio": "17_RAKA.wav"
+    },
+    {
+     "no": 18,
+     "tokoh": "Raka",
+     "jenis": "dialog",
+     "teks": "Tolong!",
+     "emosi": "marah",
+     "jeda": 0.5,
+     "audio": "18_RAKA.wav"
+    },
+    {
+     "no": 19,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Tolong!",
+     "emosi": "marah",
+     "audio": "19_DIMAS.wav"
+    }
+   ],
+   "jeda_akhir": 0.6
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      -0.75,
+      -0.75
+     ],
+     "emosi": "pasrah",
+     "hadap": "kamera"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      0.75,
+      -0.75
+     ],
+     "emosi": "pasrah",
+     "hadap": "kamera"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.3,
+     "tokoh": "Raka",
+     "jenis": "sedih"
+    },
+    {
+     "t": 0.5,
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b20+3.1",
+     "tokoh": "Raka",
+     "jenis": "tepuk_dahi"
+    }
+   ],
+   "baris": [
+    {
+     "no": 20,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Hasilnya bukan dua kali lebih keras. Cuma dua kali lebih capek.",
+     "emosi": "pasrah",
+     "audio": "20_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_out"
+    },
+    {
+     "t": "b20+3.0",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "diam"
+    }
+   ],
+   "jeda_akhir": 0.5
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.55,
+      -0.25
+     ],
+     "duduk": true,
+     "hadap": -30,
+     "emosi": "malu"
+    },
+    {
+     "nama": "Raka",
+     "pos": [
+      0.65,
+      0.35
+     ],
+     "hadap": 120,
+     "emosi": "pasrah"
+    }
+   ],
+   "benda": [
+    {
+     "id": "kertas",
+     "jenis": "kertas",
+     "di": "Dimas:kanan",
+     "teks": "maaf soal\nsepatu lo.\ngue nabung\nbuat gantiin."
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.3,
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "kertas"
+    },
+    {
+     "t": "b21+2.3",
+     "tokoh": "Dimas",
+     "jenis": "beri",
+     "ke": "Raka",
+     "benda": "kertas"
+    },
+    {
+     "t": "b21+2.0",
+     "tokoh": "Raka",
+     "jenis": "hadap",
+     "ke": "Dimas"
+    },
+    {
+     "t": "b22",
+     "tokoh": "Dimas",
+     "jenis": "buang_muka"
+    },
+    {
+     "t": "b22+1.4",
+     "tokoh": "Dimas",
+     "jenis": "garuk"
+    },
+    {
+     "t": "b23",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "kertas"
+    },
+    {
+     "t": "b23e+0.2",
+     "tokoh": "Raka",
+     "jenis": "emosi",
+     "nilai": "haru"
+    },
+    {
+     "t": "b23+0.4",
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b23+2.6",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": 0.5,
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b21+0.8",
+     "tokoh": "Dimas",
+     "jenis": "pikir"
+    },
+    {
+     "t": "b21+3.4",
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b23e+0.5",
+     "tokoh": "Dimas",
+     "jenis": "angguk"
+    }
+   ],
+   "suara": [
+    {
+     "t": 0.4,
+     "jenis": "tulis"
+    },
+    {
+     "t": 1.7,
+     "jenis": "tulis"
+    },
+    {
+     "t": "b21+2.3",
+     "jenis": "kertas"
+    }
+   ],
+   "baris": [
+    {
+     "no": 21,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Lalu Dimas nulis sesuatu di kertas, dan nyodorin tanpa noleh.",
+     "emosi": "lembut",
+     "mulai": 1.2,
+     "audio": "21_RAKA.wav"
+    },
+    {
+     "no": 22,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Baca aja. Jangan dikomentarin.",
+     "emosi": "malu",
+     "audio": "22_DIMAS.wav"
+    },
+    {
+     "no": 23,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Isinya: maaf soal sepatu lo. Gue nabung buat gantiin.",
+     "emosi": "haru",
+     "jeda": 0.3,
+     "audio": "23_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "MS",
+     "target": "Dimas",
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b21+1.9",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "diam"
+    },
+    {
+     "t": "b22",
+     "shot": "MCU",
+     "target": "Dimas",
+     "gerak": "diam",
+     "sudut": -20
+    },
+    {
+     "t": "b23",
+     "shot": "MCU",
+     "target": "Raka",
+     "gerak": "dolly_in",
+     "tinggi": 16
+    },
+    {
+     "t": "b23e",
+     "shot": "MCU",
+     "target": "Raka",
+     "gerak": "dolly_in",
+     "sudut": 0
+    }
+   ],
+   "jeda_akhir": 1.5
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.55,
+      -0.25
+     ],
+     "duduk": true,
+     "hadap": -30,
+     "emosi": "malu"
+    },
+    {
+     "nama": "Raka",
+     "pos": [
+      0.55,
+      0.25
+     ],
+     "hadap": "Dimas",
+     "emosi": "senang"
+    }
+   ],
+   "benda": [
+    {
+     "id": "kertas",
+     "jenis": "kertas",
+     "di": "Raka:kanan",
+     "teks": "maaf soal\nsepatu lo.\ngue nabung\nbuat gantiin.\n\nBARENG."
+    },
+    {
+     "id": "pulpen",
+     "jenis": "pulpen",
+     "di": "Raka:kiri"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.3,
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "kertas"
+    },
+    {
+     "t": "b24+1.9",
+     "tokoh": "Raka",
+     "jenis": "beri",
+     "ke": "Dimas",
+     "benda": "kertas"
+    },
+    {
+     "t": "b25",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "kertas"
+    },
+    {
+     "t": "b25+0.4",
+     "tokoh": "Dimas",
+     "jenis": "pikir"
+    },
+    {
+     "t": "b25e",
+     "tokoh": "Dimas",
+     "jenis": "berdiri"
+    },
+    {
+     "t": "b26",
+     "tokoh": "Raka",
+     "jenis": "hadap",
+     "ke": 70
+    },
+    {
+     "t": "b26+2.7",
+     "tokoh": "Raka",
+     "jenis": "acungkan"
+    },
+    {
+     "t": "b27",
+     "tokoh": "Raka",
+     "jenis": "sorak",
+     "kuat": 1.3
+    },
+    {
+     "t": "b27",
+     "tokoh": "Dimas",
+     "jenis": "sorak",
+     "kuat": 1.3
+    },
+    {
+     "t": "b24+0.2",
+     "tokoh": "Dimas",
+     "jenis": "lihat_bawah"
+    },
+    {
+     "t": "b24+1.0",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    }
+   ],
+   "suara": [
+    {
+     "t": 0.4,
+     "jenis": "tulis"
+    },
+    {
+     "t": "b24+1.9",
+     "jenis": "kertas"
+    }
+   ],
+   "baris": [
+    {
+     "no": 24,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Gue tulis satu kata di bawahnya, terus gue balikin.",
+     "emosi": "senang",
+     "mulai": 0.6,
+     "jeda": 0.6,
+     "audio": "24_RAKA.wav"
+    },
+    {
+     "no": 25,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Bareng? Maksudnya apa?",
+     "emosi": "bingung",
+     "ke": "Raka",
+     "jeda": 0.6,
+     "audio": "25_DIMAS.wav"
+    },
+    {
+     "no": 26,
+     "tokoh": "Raka",
+     "jenis": "dialog",
+     "teks": "Teriaknya. Bareng. Hitungan tiga. Satu, dua...",
+     "emosi": "yakin",
+     "ke": "Dimas",
+     "jeda": 0.1,
+     "audio": "26_RAKA.wav"
+    },
+    {
+     "no": 27,
+     "tokoh": "Dimas",
+     "jenis": "dialog",
+     "teks": "Tiga! TOLONG!",
+     "emosi": "semangat",
+     "audio": "27_DIMAS.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "MCU",
+     "target": "Raka",
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b24+1.8",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "diam"
+    },
+    {
+     "t": "b25",
+     "shot": "MCU",
+     "target": "Dimas",
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b26",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_in"
+    },
+    {
+     "t": "b27",
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_out"
+    }
+   ],
+   "jeda_akhir": 0.8
+  },
+  {
+   "lokasi": "SK4",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Pak Darto",
+     "pos": [
+      0.55,
+      -0.95
+     ],
+     "duduk": true,
+     "hadap": "kamera",
+     "emosi": "datar"
+    }
+   ],
+   "aksi": [
+    {
+     "t": "b28+0.6",
+     "tokoh": "Pak Darto",
+     "jenis": "kaget",
+     "kuat": 1.2
+    },
+    {
+     "t": "b28+1.4",
+     "tokoh": "Pak Darto",
+     "jenis": "berdiri"
+    }
+   ],
+   "suara": [
+    {
+     "t": "b28+1.5",
+     "jenis": "kursi"
+    }
+   ],
+   "baris": [
+    {
+     "no": 28,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Kali ini kedengeran sampai ruang siaran.",
+     "emosi": "lega",
+     "audio": "28_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "MS",
+     "target": "Pak Darto",
+     "gerak": "diam",
+     "sudut": -25
+    },
+    {
+     "t": "b28+1.3",
+     "shot": "WS",
+     "target": "Pak Darto",
+     "gerak": "dolly_out"
+    }
+   ],
+   "jeda_akhir": 0.6
+  },
+  {
+   "lokasi": "SK1",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Pak Darto",
+     "pos": [
+      0.6,
+      0.6
+     ],
+     "emosi": "kaget"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.0,
+     "tokoh": "Pak Darto",
+     "jenis": "lari",
+     "ke": [
+      -1.4,
+      -6.6
+     ],
+     "hadap": -90
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": "Pak Darto",
+     "gerak": "ikuti",
+     "sudut": 28
+    }
+   ],
+   "durasi": 2.4
+  },
+  {
+   "lokasi": "SK3",
+   "waktu": "sore",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      0.3,
+      0.3
+     ],
+     "emosi": "lega",
+     "hadap": 70
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      -0.7,
+      0.4
+     ],
+     "emosi": "lega",
+     "hadap": 70
+    },
+    {
+     "nama": "Pak Darto",
+     "pos": [
+      2.9,
+      -0.9
+     ],
+     "emosi": "datar",
+     "hadap": -90
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.3,
+     "tokoh": "Pak Darto",
+     "jenis": "jalan",
+     "ke": [
+      1.45,
+      -0.6
+     ],
+     "hadap": "Raka"
+    },
+    {
+     "t": "b29+0.2",
+     "tokoh": "Pak Darto",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b30",
+     "tokoh": "Pak Darto",
+     "jenis": "lihat",
+     "ke": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    {
+     "t": "b30+2.0",
+     "tokoh": "Pak Darto",
+     "jenis": "acungkan",
+     "kuat": 1.2
+    },
+    {
+     "t": "b30e+0.2",
+     "tokoh": "Raka",
+     "jenis": "lihat",
+     "ke": "Dimas"
+    },
+    {
+     "t": "b30e+0.3",
+     "tokoh": "Dimas",
+     "jenis": "lihat",
+     "ke": "Raka"
+    },
+    {
+     "t": "b30e+0.7",
+     "tokoh": "Dimas",
+     "jenis": "tertawa"
+    }
+   ],
+   "suara": [
+    {
+     "t": 0.0,
+     "jenis": "kunci"
+    },
+    {
+     "t": 0.4,
+     "jenis": "pintu"
+    }
+   ],
+   "baris": [
+    {
+     "no": 29,
+     "tokoh": "Pak Darto",
+     "jenis": "dialog",
+     "teks": "Oh. Ternyata masih ada orang di dalam.",
+     "emosi": "kaget",
+     "ke": "Raka",
+     "mulai": 2.2,
+     "audio": "29_DARTO.wav"
+    },
+    {
+     "no": 30,
+     "tokoh": "Pak Darto",
+     "jenis": "dialog",
+     "teks": "Bagus. Kelasnya juga sudah bersih. Nilai piket kalian sempurna.",
+     "emosi": "bangga",
+     "audio": "30_DARTO.wav"
+    }
+   ],
+   "jeda_akhir": 1.2
+  },
+  {
+   "lokasi": "SK1",
+   "waktu": "senja",
+   "tokoh": [
+    {
+     "nama": "Raka",
+     "pos": [
+      -0.4,
+      -6.5
+     ],
+     "emosi": "senang"
+    },
+    {
+     "nama": "Dimas",
+     "pos": [
+      0.5,
+      -6.6
+     ],
+     "emosi": "senang"
+    }
+   ],
+   "aksi": [
+    {
+     "t": 0.0,
+     "tokoh": "Raka",
+     "jenis": "jalan",
+     "ke": [
+      -0.45,
+      0.0
+     ],
+     "hadap": "Dimas"
+    },
+    {
+     "t": 0.0,
+     "tokoh": "Dimas",
+     "jenis": "jalan",
+     "ke": [
+      0.5,
+      -0.1
+     ],
+     "hadap": "Raka"
+    },
+    {
+     "t": "b31e+0.3",
+     "tokoh": "Dimas",
+     "jenis": "tunjuk"
+    },
+    {
+     "t": "b31e+1.4",
+     "tokoh": "Raka",
+     "jenis": "tertawa"
+    },
+    {
+     "t": "b31e+2.2",
+     "tokoh": "Raka",
+     "jenis": "rangkul"
+    }
+   ],
+   "baris": [
+    {
+     "no": 31,
+     "tokoh": "Raka",
+     "jenis": "narasi",
+     "teks": "Pulangnya kami jalan bareng lewat lorong. Nggak ada yang ngomong.",
+     "emosi": "lembut",
+     "mulai": 1.0,
+     "audio": "31_RAKA.wav"
+    }
+   ],
+   "kamera": [
+    {
+     "t": 0,
+     "shot": "WS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "ikuti"
+    },
+    {
+     "t": "b31e+0.2",
+     "shot": "MS",
+     "target": [
+      "Raka",
+      "Dimas"
+     ],
+     "gerak": "dolly_in"
+    }
+   ],
+   "jeda_akhir": 3.6
+  }
+ ],
+ "folder_audio": "audio"
+}

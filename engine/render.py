@@ -14,6 +14,7 @@ import benda as Bd, suara as Sr
 from dasar import *
 from gerak import *
 from lokasi import KODE, bangun
+import figuran as Fg
 import lipsync
 
 MUTU = {"tinggi": (1080, 1920, 2, 16), "sedang": (720, 1280, 2, 18), "draf": (360, 640, 2, 22)}
@@ -318,9 +319,11 @@ class Scene:
             for k in range(7): f = (t * .32 + k / 7) % 1; r = .05 + .16 * f; A.tambah(bola(1, 1, 1, 12, 7), G(x + .07 * math.sin(t * 1.3 + k * 2) * (1 + f), y + f * .95, z) @ S(r), "#FFFFFF", flag=TANPA_BAYANG | TANPA_GARIS | POLOS, alfa=.25 if f < .8 and f > .05 else 0.)
         for j, q in st.goyang:
             if j == "kipas": [A.tambah(kotak(.13, .015, .78, .005, 1), G(*q) @ RY(t * 5.5 + k * 2.094) @ G(0, 0, .46) @ RZ(.18), "#F1EDE2", flag=TANPA_BAYANG) for k in range(3)]
-        if s.kode[:2] in ("RM", "SK") and s.kode not in ("RM4", "SK1"):  # debu cahaya
+            elif j == "fungsi": q(A, t)
+        if st.figuran and s.d.get("figuran", True): Fg.pasang(A, st.figuran, t)
+        if s.kode[:2] in ("RM", "SK") and s.kode not in ("RM4", "SK1", "SK7"):  # debu cahaya
             for k in range(14): a = k * 2.399; A.tambah(bola(1, 1, 1, 6, 4), G(1.9 * math.sin(a * 3 + t * .07), .5 + (k * .37 + t * .035) % 1.9, -.6 + 1.7 * math.cos(a * 5 + t * .05)) @ S(.0065), "#FFF4CF", flag=TANPA_BAYANG | TANPA_GARIS | POLOS, alfa=.5)
-        k = s.kam(i); c = dict(cah); L = np.array(k["lihat"]); c["pusat"] = (float(L[0]) * .8, .8, float(L[2]) * .6 - .3); cs = next((q for q in s.km if q["a"] <= t + 1e-6 < q["b"]), s.km[-1]); c["jari"] = min(c["jari"], 3.4 if cs["jenis"] in ("CU", "ECU", "MCU") else 4.6 if cs["jenis"] in ("MS", "OTS") else 9); k["benih"] = i % 97; return render(A, k, c, W, H, ss)
+        k = s.kam(i); c = dict(cah); L = np.array(k["lihat"]); c["pusat"] = (float(L[0]) * .8, .8, float(L[2]) * .6 - .3); cs = next((q for q in s.km if q["a"] <= t + 1e-6 < q["b"]), s.km[-1]); c["jari"] = min(c["jari"], 3.4 if cs["jenis"] in ("CU", "ECU", "MCU") else 4.6 if cs["jenis"] in ("MS", "OTS") else 9); k["benih"] = i % 97; k["bukaan"] = k.get("bukaan", 0) * c.get("blur", 1.); return render(A, k, c, W, H, ss)
 
     def _mb(s, q, t, tg):
         dua, pg = Bd.JENIS[q["j"]]

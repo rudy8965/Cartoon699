@@ -36,3 +36,12 @@ python3 engine/render.py film video/terkunci-di-kelas-ipa-dua/film.json --batas 
 - Benda `sepatu`: sepatu bola merah dengan sol berpul. Pilihan `"mangap": true` membuat sol depannya terbuka.
 - Benda `sampah`: tumpukan kecil sampah di lantai (bola kertas, bungkus jajan, gelas plastik, sobekan kertas), bentuknya acak tetapi tetap sama di setiap render. Pilihan `"isi"` mengatur jumlahnya.
 - Efek suara per adegan lewat kunci `suara` di tiap scene, misalnya `"suara": [{"t": "b9+1.0", "jenis": "gedor"}]`. Pilihan jenis: `kunci`, `tutup_pintu`, `pintu`, `gedor`, `toa`, `sapu`, `tulis`, `kertas`, `kursi`, `ketuk`, `langkah`, `pop`, `desir`. `kuat` (bawaan 1) mengatur kerasnya. Semua efek dibuat dengan sintesis sendiri, tanpa suara derak api.
+
+## Lokasi sekolah ramai dan cahaya
+
+- `SK6` kelas IPA 2 ramai: meja murid berderet di kiri dan kanan, tas, buku, botol, lemari alat IPA, tabel periodik, poster, mading, bendera kecil, rak tas, tanaman, dua kipas. Sinar sore masuk dari tiga jendela kiri.
+- `SK7` lorong sekolah ramai: pintu kelas, papan nama, jendela, mading, poster, APAR, wastafel, bangku, tempat sampah tiga warna, tanaman gantung, taman dengan pohon dan bendera. Sinar sore dari sisi taman membuat bayangan tiang di lantai.
+- Letak tokoh sama dengan lokasi lama: area bermain x -1,5 sampai 1,5 dan z -0,8 sampai 1,2, jadi `SK3` bisa diganti `SK6` dan `SK1` diganti `SK7`. Lokasi lama (`SK1` sampai `SK5`) tidak berubah.
+- Cahaya: satu sumber hangat yang jelas, bayangan lebih tegas, dan latar shot dekat lebih buram. Diatur per lokasi dan waktu (pagi, siang, sore, senja) di `engine/lokasi_ramai.py`.
+- Latar bergerak tiap frame: gorden, daun tanaman, kertas mading, bendera, pohon, kipas.
+- Murid latar (`engine/figuran.py`): 7 murid baru (Bayu, Rina, Fajar, Eko, Putri, Sinta, Dodi) yang berdiri, mengobrol atau duduk, dengan napas, kepala menoleh, kedip dan mulut bergerak. Matikan per scene dengan `"figuran": false`, misalnya untuk adegan sekolah yang sudah sepi.

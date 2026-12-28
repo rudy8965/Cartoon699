@@ -45,7 +45,7 @@ Contoh lengkap yang bisa dijalankan: `examples/film-contoh.json`.
 
 **Tingkat film:** `judul`, `musik` (ceria, hangat, tegang, misteri, tidak), `kostum` per tokoh (kode sesuai `character-bible.md`), `bersambung` (teks judul bagian berikutnya; tanpa ini kartu akhir bertuliskan TAMAT), `kanal` (nama kanal pengguna di kartu akhir), `subtitle` false, `judul_layar` false, `kartu_akhir` false, `efek` false, `tokoh_kustom`.
 
-**Tingkat scene:** `lokasi`, `waktu` (pagi, siang, sore, senja, malam, subuh, kenangan), `tokoh`, `benda`, `aksi`, `baris`, `kamera`, `jeda_awal`, `jeda_akhir`, `durasi` (untuk scene tanpa dialog), `uap` ([x,y,z]).
+**Tingkat scene:** `lokasi`, `waktu` (pagi, siang, sore, senja, malam, subuh, kenangan), `tokoh`, `benda`, `aksi`, `baris`, `kamera`, `jeda_awal`, `jeda_akhir`, `durasi` (untuk scene tanpa dialog), `uap` ([x,y,z]), `figuran` (false mematikan murid latar di SK6 dan SK7).
 
 **Letak.** `pos` adalah [x, z] dalam meter. x minus = kiri layar, plus = kanan. z plus = lebih dekat kamera, minus = ke belakang. Area bermain x -1,5 sampai 1,5 dan z -0,8 sampai 1,2. Jarak dua tokoh mengobrol 1,0 sampai 1,3. Lebar badan tokoh sekitar 0,75, jadi jangan lebih rapat dari 0,8. Di lorong, gang, dan jalan tokoh boleh datang dari z -8. `hadap`: nama tokoh, "kamera", atau derajat (0 ke kamera, 90 ke kanan layar).
 
@@ -89,7 +89,7 @@ Tanpa `kamera`, mesin menyutradarai sendiri. Bila diisi, tulis seluruh shot scen
 Ganti shot tiap 2 sampai 4 detik. Kamera diam paling banyak sepertiga.
 
 ## Lokasi
-RM1 dapur, RM2 ruang tamu, RM3 kamar Raka, RM4 teras, SK1 lorong, SK2 kelas XII IPS 3, SK3 kelas IPA 2, SK4 kantor kepala sekolah, SK5 tangga, GG1 gang, GG2 pos ronda, GG3 gang sempit, GG4 pinggir jalan, NT1 trotoar malam, NT2 jalan gereja malam, NT3 trotoar siang, WR1 kedai, XX2 bingkai awan khayalan.
+RM1 dapur, RM2 ruang tamu, RM3 kamar Raka, RM4 teras, SK1 lorong, SK2 kelas XII IPS 3, SK3 kelas IPA 2, SK4 kantor kepala sekolah, SK5 tangga, SK6 kelas IPA 2 ramai (sinar sore dari jendela, murid latar), SK7 lorong sekolah ramai (murid latar), GG1 gang, GG2 pos ronda, GG3 gang sempit, GG4 pinggir jalan, NT1 trotoar malam, NT2 jalan gereja malam, NT3 trotoar siang, WR1 kedai, XX2 bingkai awan khayalan.
 
 Perabot: di RM1 meja makan ada di z -0,95, jadi tokoh berdiri di z -0,3 atau lebih. RM2 sofa: `"pos": [-0.5, -1.35], "duduk": true, "kursi": false`. GG2 bangku pos: `"pos": [-1.3, -1.9], "duduk": true, "kursi": false`. SK4 meja kantor di z -0,35, tokoh di z 0,4 atau lebih. Set berjarak dari garis kamera, jadi benda besar di depan z 1,5 akan menghalangi.
 

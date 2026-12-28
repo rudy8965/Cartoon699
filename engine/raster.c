@@ -141,7 +141,7 @@ int render(int W,int H,int S,int no,const float*M,const int*ob,const int*ms,cons
     col[i]=c;}
   /* oklusi ambien layar: sudut, celah dan kaki yang menempel lantai jadi lebih gelap, seperti cahaya pantul yang terhalang */
   if(KAO>0){float*oc=malloc((size_t)np*4);const int DX[8]={1,-1,0,0,1,-1,1,-1},DY[8]={0,0,1,-1,1,1,-1,-1};
-    memset(oc,0,(size_t)np*4);for(int y=0;y<h;y+=S)for(int x=0;x<w;x+=S){int i=y*w+x;if(id[i]<0)continue;float dep=1/zb[i];float Rw=.30f;float rp=Rw*f/dep;if(rp<2)continue;if(rp>90)rp=90;float o=0;
+    memset(oc,0,(size_t)np*4);for(int y=0;y<h;y+=S)for(int x=0;x<w;x+=S){int i=y*w+x;if(id[i]<0)continue;float dep=1/zb[i];float Rw=.30f;float rp=Rw*f/dep;if(rp<2)continue;if(rp>90*fmaxf(1,h/3840.f))rp=90*fmaxf(1,h/3840.f);float o=0;
       for(int k=0;k<8;k++)for(int s2=1;s2<=2;s2++){float t=rp*(s2==1?.45f:1.f)*(k>3?.7071f:1.f);int a=x+(int)(DX[k]*t),b=y+(int)(DY[k]*t);if(a<0||b<0||a>=w||b>=h)continue;int j=b*w+a;if(id[j]<0)continue;float d2=1/zb[j];float dd=dep-d2;if(dd>.015f&&dd<Rw*2.2f)o+=cl(dd/Rw,0,1)*(1-cl((dd-Rw)/(Rw*1.2f),0,1));}
       float ov=cl(o/16*1.6f,0,1);for(int a=0;a<S&&y+a<h;a++)for(int b=0;b<S&&x+b<w;b++)oc[i+a*w+b]=ov;}
     for(int i=0;i<np;i++)if(oc[i]>0){float a=1-KAO*oc[i]*(1-.65f*lt[i]/255.f);col[i].r*=a;col[i].g*=a*.985f;col[i].b*=a*.97f;}
@@ -166,7 +166,7 @@ int render(int W,int H,int S,int no,const float*M,const int*ob,const int*ms,cons
     free(cp);}
   /* garis tinta */
   float*eg=calloc(np,4);
-  for(int y=0;y<h;y++)for(int x=0;x<w;x++){int i=y*w+x;int q0=id[i];if(q0<0)continue;if(x>e1&&y>e1&&x<w-e1-1&&y<h-e1-1&&id[i-e1-1]==q0&&id[i+e1+1]==q0&&id[i-(e1+1)*w]==q0&&id[i+(e1+1)*w]==q0)continue;const float*mt=mat+tr[q0].o*16;int g=(int)mt[10];if((int)mt[8]&4)continue;float dep=1/zb[i];int e=e1;float vary=vn(x*.012f/S,y*.012f/S);if(vary>.66f)e=e1+ (S>1);float s=0;
+  for(int y=0;y<h;y++)for(int x=0;x<w;x++){int i=y*w+x;int q0=id[i];if(q0<0)continue;if(x>e1&&y>e1&&x<w-e1-1&&y<h-e1-1&&id[i-e1-1]==q0&&id[i+e1+1]==q0&&id[i-(e1+1)*w]==q0&&id[i+(e1+1)*w]==q0)continue;const float*mt=mat+tr[q0].o*16;int g=(int)mt[10];if((int)mt[8]&4)continue;float dep=1/zb[i];int e=e1;float vs=.012f/S/fmaxf(1,H/1920.f);float vary=vn(x*vs,y*vs);if(vary>.66f)e=e1+ (S>1);float s=0;
     for(int k=0;k<4;k++){int a=x+(k==0?e:k==1?-e:0),b=y+(k==2?e:k==3?-e:0);if(a<0||b<0||a>=w||b>=h)continue;int j=b*w+a;if(id[j]<0){s=1;break;}const float*m2=mat+tr[id[j]].o*16;if((int)m2[8]&4)continue;int g2=(int)m2[10];
       if(g!=g2){if(zb[i]>=zb[j]*.999f){s=1;break;}}
       else{float d2=1/zb[j];if(d2-dep>.10f+.05f*dep){s=1;break;}int dt=nb[i*4]*nb[j*4]+nb[i*4+1]*nb[j*4+1]+nb[i*4+2]*nb[j*4+2];if(dt<14400*.35f&&s<.55f)s=.55f;}}

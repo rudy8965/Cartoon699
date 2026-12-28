@@ -1,6 +1,6 @@
 # VRIZIURUS
 
-Studio animasi 3D vertikal (1080x1920) dengan mesin render sendiri (Python + C). Satu naskah film dalam bentuk `film.json` ditambah voice over menjadi video MP4.
+Studio animasi 3D vertikal (1080x1920, atau 1440x2560 dengan `--mutu 2k`) dengan mesin render sendiri (Python + C). Satu naskah film dalam bentuk `film.json` ditambah voice over menjadi video MP4.
 
 ## Isi repo
 
@@ -46,3 +46,25 @@ python3 engine/render.py film video/terkunci-di-kelas-ipa-dua/film.json --batas 
 - Cahaya halus (meniru hasil Blender, hanya di `SK6` dan `SK7`): tepi bayangan lembut sesuai jarak benda, sudut dan kaki yang menempel lantai sedikit lebih gelap, cahaya pantul hangat di sisi tokoh yang gelap, dan ubin memantulkan kaki serta benda di dekatnya. Diatur di `cahaya_ramai` (`lembut`, `ao`, `pantul`, `kilap_lantai`); nilai 0 memakai bayangan lama. Render sekitar 1,5 detik per frame 1080x1920 di 4 inti (sebelumnya 0,7). Lokasi lain tidak berubah.
 - Latar bergerak tiap frame: gorden, daun tanaman, kertas mading, bendera, pohon, kipas.
 - Murid latar (`engine/figuran.py`): 7 murid baru (Bayu, Rina, Fajar, Eko, Putri, Sinta, Dodi) yang berdiri, mengobrol atau duduk, dengan napas, kepala menoleh, kedip dan mulut bergerak. Matikan per scene dengan `"figuran": false`, misalnya untuk adegan sekolah yang sudah sepi.
+
+## Mode 2K
+
+- `--mutu 2k` merender 1440x2560, 30 fps, misalnya `python3 engine/render.py film video/.../film.json --mutu 2k`. Bawaan tetap `tinggi` (1080x1920).
+- Garis tinta, subtitle, judul, oklusi ambien dan buram latar ikut menyesuaikan ukuran. Hasil 1080 sama persis dengan sebelumnya.
+- Waktu render sekitar 2,3 detik per frame per inti (1080: sekitar 1,3 detik), jadi sekitar 1,8 kali lebih lama.
+
+## Lokasi luar sekolah ramai
+
+Lokasi baru dengan cahaya halus (`lembut`, `ao`, `pantul`, dan `kilap_lantai` untuk lantai keramik), latar berlapis, benda yang bergerak, dan warga latar. Kodenya di `engine/lokasi_kampung.py`. Lokasi lama tidak berubah (dicek piksel per piksel).
+
+- `RM5` dapur ramai: kompor dengan panci beruap, rak bumbu, kulkas, galon, rak piring, kalender, tudung saji, toples kerupuk, lampu gantung di atas meja makan. Meja makan di z -0,95 seperti `RM1`.
+- `RM6` ruang tamu ramai: sofa merah (duduk di `[-0.5, -1.35]`), pigura keluarga, bufet dengan TV menyala, lemari pajangan, kipas angin berdiri yang menoleh, toples kue, karpet, kucing tidur.
+- `RM7` kamar ramai: kasur, meja belajar dengan lampu belajar menyala, rak buku, gitar, poster, lemari, handuk di pintu, kipas berdiri.
+- `RM8` teras ramai: tegel, kursi rotan dan teh, sangkar burung berayun, pot bunga, sandal, sepeda, motor, jemuran, rumah tetangga, bohlam teras.
+- `GG5` gang ramai: rumah berderet, pot di tembok, motor, gerobak es, gapura RT, kabel listrik, jemuran, got dengan daun hanyut, pohon, kucing, warga mengobrol dan anak-anak.
+- `GG6` pos ronda ramai: bale bambu (duduk di `[-1.3, -1.9]` dengan `"kursi": false`), meja kopi dengan termos, papan catur, radio, jadwal ronda, kentongan berayun, pohon pisang, sepeda biru. Malam: bohlam, pelita di meja dan petromaks dengan api yang berkedip.
+- `GG7` gang sempit ramai: jemuran melintang, pot, ember, sepeda, got, lampu dinding.
+- `GG8` pinggir jalan ramai: warung kecil dengan renteng kopi, gerobak bakso beruap, kursi plastik, motor, umbul-umbul, pohon, tiang dan kabel.
+- `WR2` warung ramai: meja warung dengan toples kerupuk dan kompor beruap (meja di z -1,35 seperti `WR1`), rak barang penuh, kulkas minuman menyala, renteng sachet, bangku panjang, motor, dua bohlam.
+- Cahaya: satu sumber hangat yang terlihat. Siang di dalam rumah dari jendela, malam dari lampu gantung atau bohlam, sehingga bayangan jatuh menjauhi lampu. Api lampu minyak berbentuk lidah api (pangkal biru, oranye, kuning, inti pucat) yang berkedip dan meliuk, dan terangnya ikut berkedip.
+- Warga latar baru di `engine/figuran.py` (Bu Tini, Teh Ika, Bi Enok, Bu Imas, Pak Odang, Aki Jaja, Kang Dadan, Ucup, Neng Rara). Matikan per scene dengan `"figuran": false`.

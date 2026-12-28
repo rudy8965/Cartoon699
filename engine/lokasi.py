@@ -233,7 +233,7 @@ def XX2(s):
 @lru_cache(None)
 def _dibangun(kode, malam):
     s = Set(); f = globals()[{"NT3": "NT1"}.get(kode, kode)]
-    f(s, malam) if kode in ("NT1", "NT2", "NT3") else f(s); return s
+    f(s, malam) if kode in ("NT1", "NT2", "NT3") + KAMPUNG else f(s); return s
 
 
 def _putar(f, M):
@@ -241,10 +241,12 @@ def _putar(f, M):
 
 
 DALAM = ("RM1", "RM2", "RM3", "SK2", "SK3", "SK4", "SK6")
-KODE = ["RM1", "RM2", "RM3", "RM4", "SK1", "SK2", "SK3", "SK4", "SK5", "SK6", "SK7", "GG1", "GG2", "GG3", "GG4", "NT1", "NT2", "NT3", "WR1", "XX2"]
+KODE = ["RM1", "RM2", "RM3", "RM4", "SK1", "SK2", "SK3", "SK4", "SK5", "SK6", "SK7", "GG1", "GG2", "GG3", "GG4", "NT1", "NT2", "NT3", "WR1", "XX2", "RM5", "RM6", "RM7", "RM8", "GG5", "GG6", "GG7", "GG8", "WR2"]
 MALAM_BAWAAN = ("NT1", "NT2")
 from lokasi_ramai import SK6, SK7, cahaya_ramai  # noqa: E402  lokasi sekolah ramai
 RAMAI = ("SK6", "SK7")
+from lokasi_kampung import RM5, RM6, RM7, RM8, GG5, GG6, GG7, GG8, WR2, KAMPUNG, DALAM_KAMPUNG, cahaya_kampung  # noqa: E402  lokasi luar sekolah ramai
+DALAM = DALAM + DALAM_KAMPUNG
 
 
 def bangun(kode, waktu=None):
@@ -262,4 +264,5 @@ def bangun(kode, waktu=None):
     if waktu == "kenangan": cah.update(terang=(1.10, 1.04, .90), bayang=(.80, .74, .68), kabut=(.95, .90, .76), jarak=22)
     if kode == "XX2": cah.update(langit=4, kabut=(.86, .90, .97), jarak=30, bayang=(.78, .76, .82))
     if kode in RAMAI: cah = cahaya_ramai(kode, waktu, cah)
+    if kode in KAMPUNG: cah = cahaya_kampung(kode, waktu, cah, s)
     return s, cah

@@ -36,7 +36,7 @@ SUASANA = {"RM": (500, .006, None), "SK": (900, .010, "gumam"), "GG": (1500, .00
 
 def suasana(kode, n, r, malam=False):
     f, k, j = SUASANA[kode[:2]]; w = _lp(r.normal(size=n), f); w *= k / (w.std() + 1e-9); t = np.arange(n) / SR
-    if kode in ("RM4",): j = "burung"
+    if kode in ("RM4", "RM8"): j = "burung"
     if malam and j == "burung": j = "jangkrik"
     if j == "burung":
         a = r.uniform(.3, 2)

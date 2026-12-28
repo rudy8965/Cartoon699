@@ -4,7 +4,7 @@
   python3 engine/render.py cek FILM.json                 periksa naskah film, audio, tokoh, lokasi
   python3 engine/render.py uji FILM.json [--scene 2]     lembar gambar cepat untuk diperiksa mata
   python3 engine/render.py film FILM.json --batas 200    render penuh; ulangi perintah yang sama sampai muncul SELESAI
-Pilihan: --keluar DIR (bawaan: hasil), --mutu tinggi|sedang|draf (bawaan tinggi: 1080x1920 30 fps)"""
+Pilihan: --keluar DIR (bawaan: hasil), --mutu 2k|tinggi|sedang|draf (bawaan tinggi: 1080x1920 30 fps; 2k: 1440x2560 30 fps)"""
 import argparse, hashlib, json, math, multiprocessing as mp, os, shutil, subprocess, sys, time
 from pathlib import Path
 import numpy as np
@@ -17,7 +17,7 @@ from lokasi import KODE, bangun
 import figuran as Fg
 import lipsync
 
-MUTU = {"tinggi": (1080, 1920, 2, 16), "sedang": (720, 1280, 2, 18), "draf": (360, 640, 2, 22)}
+MUTU = {"2k": (1440, 2560, 2, 17), "tinggi": (1080, 1920, 2, 16), "sedang": (720, 1280, 2, 18), "draf": (360, 640, 2, 22)}
 WSUB = {"Raka": "#FFFFFF", "Dimas": "#FFDE3B", "Kak Sari": "#C9A6FF", "Abah": "#FF9238", "Mamah": "#FF7FBF", "Bu Euis": "#46CDC3", "Lala": "#A8F05A", "Mang Ujang": "#E4A873", "Pak RT": "#5AC878", "Pak Darto": "#78DC8C", "Pak Beni": "#A5BEFF", "Nek Iyah": "#FF6B6B"}
 KARTU = 3.0  # detik kartu akhir
 LAJU = {"Raka": 2.4, "Dimas": 3.2, "Abah": 2.9, "Bu Euis": 3.0, "Pak Beni": 3.1, "Nek Iyah": 3.1, "Lala": 3.3}
@@ -321,9 +321,11 @@ class Scene:
             if j == "kipas": [A.tambah(kotak(.13, .015, .78, .005, 1), G(*q) @ RY(t * 5.5 + k * 2.094) @ G(0, 0, .46) @ RZ(.18), "#F1EDE2", flag=TANPA_BAYANG) for k in range(3)]
             elif j == "fungsi": q(A, t)
         if st.figuran and s.d.get("figuran", True): Fg.pasang(A, st.figuran, t)
-        if s.kode[:2] in ("RM", "SK") and s.kode not in ("RM4", "SK1", "SK7"):  # debu cahaya
+        if s.kode[:2] in ("RM", "SK") and s.kode not in ("RM4", "RM8", "SK1", "SK7"):  # debu cahaya
             for k in range(14): a = k * 2.399; A.tambah(bola(1, 1, 1, 6, 4), G(1.9 * math.sin(a * 3 + t * .07), .5 + (k * .37 + t * .035) % 1.9, -.6 + 1.7 * math.cos(a * 5 + t * .05)) @ S(.0065), "#FFF4CF", flag=TANPA_BAYANG | TANPA_GARIS | POLOS, alfa=.5)
-        k = s.kam(i); c = dict(cah); L = np.array(k["lihat"]); c["pusat"] = (float(L[0]) * .8, .8, float(L[2]) * .6 - .3); cs = next((q for q in s.km if q["a"] <= t + 1e-6 < q["b"]), s.km[-1]); c["jari"] = min(c["jari"], 3.4 if cs["jenis"] in ("CU", "ECU", "MCU") else 4.6 if cs["jenis"] in ("MS", "OTS") else 9); k["benih"] = i % 97; k["bukaan"] = k.get("bukaan", 0) * c.get("blur", 1.); return render(A, k, c, W, H, ss)
+        k = s.kam(i); c = dict(cah); L = np.array(k["lihat"]); c["pusat"] = (float(L[0]) * .8, .8, float(L[2]) * .6 - .3); cs = next((q for q in s.km if q["a"] <= t + 1e-6 < q["b"]), s.km[-1]); c["jari"] = min(c["jari"], 3.4 if cs["jenis"] in ("CU", "ECU", "MCU") else 4.6 if cs["jenis"] in ("MS", "OTS") else 9); k["benih"] = i % 97; k["bukaan"] = k.get("bukaan", 0) * c.get("blur", 1.)
+        if getattr(st, "cahaya_t", None): st.cahaya_t(c, t)  # terang lampu minyak berkedip
+        return render(A, k, c, W, H, ss)
 
     def _mb(s, q, t, tg):
         dua, pg = Bd.JENIS[q["j"]]

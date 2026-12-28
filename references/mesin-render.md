@@ -18,7 +18,7 @@ python3 engine/render.py film film.json --batas 200
 - `cek` menampilkan waktu tiap scene, urutan shot, dan pemeriksaan gerak. Pesan `PERLU DIPERBAIKI` menyebut scene dan salahnya.
 - `uji` membuat `hasil/uji.jpg`, dua gambar tiap shot. LIHAT gambarnya, perbaiki yang salah, ulangi.
 - `film` merender 1080x1920 30 fps. Bila perintah hampir habis waktunya, ia berhenti rapi dan menulis `LANJUTKAN`; jalankan perintah yang sama lagi sampai muncul `SELESAI`. Potongan yang sudah jadi tidak diulang. `--batas` adalah detik maksimal per perintah; isi sekitar 80% dari batas waktu terminal.
-- `--mutu sedang` (720x1280) kira-kira dua kali lebih cepat, `draf` untuk melihat gerak saja. Hasil akhir memakai `tinggi`. Bila terpaksa turun, sebutkan resolusinya.
+- `--mutu sedang` (720x1280) kira-kira dua kali lebih cepat, `draf` untuk melihat gerak saja. Hasil akhir memakai `tinggi`. Bila terpaksa turun, sebutkan resolusinya. `--mutu 2k` (1440x2560) lebih tajam di HP, sekitar 1,8 kali lebih lama dari `tinggi`.
 - Mengubah `film.json` di tengah render berarti mulai dari awal, jadi selesaikan `uji` dulu.
 
 Perkiraan waktu di komputer 2 inti: sekitar 9 sampai 12 detik kerja untuk 1 detik video, jadi video 1 menit kira-kira 10 menit dan 2 menit kira-kira 20 menit. Mesin menulis perkiraan sisa yang sebenarnya.
@@ -45,7 +45,7 @@ Contoh lengkap yang bisa dijalankan: `examples/film-contoh.json`.
 
 **Tingkat film:** `judul`, `musik` (ceria, hangat, tegang, misteri, tidak), `kostum` per tokoh (kode sesuai `character-bible.md`), `bersambung` (teks judul bagian berikutnya; tanpa ini kartu akhir bertuliskan TAMAT), `kanal` (nama kanal pengguna di kartu akhir), `subtitle` false, `judul_layar` false, `kartu_akhir` false, `efek` false, `tokoh_kustom`.
 
-**Tingkat scene:** `lokasi`, `waktu` (pagi, siang, sore, senja, malam, subuh, kenangan), `tokoh`, `benda`, `aksi`, `baris`, `kamera`, `jeda_awal`, `jeda_akhir`, `durasi` (untuk scene tanpa dialog), `uap` ([x,y,z]), `figuran` (false mematikan murid latar di SK6 dan SK7).
+**Tingkat scene:** `lokasi`, `waktu` (pagi, siang, sore, senja, malam, subuh, kenangan), `tokoh`, `benda`, `aksi`, `baris`, `kamera`, `jeda_awal`, `jeda_akhir`, `durasi` (untuk scene tanpa dialog), `uap` ([x,y,z]), `figuran` (false mematikan murid dan warga latar di SK6, SK7, RM5 sampai RM8, GG5 sampai GG8 dan WR2).
 
 **Letak.** `pos` adalah [x, z] dalam meter. x minus = kiri layar, plus = kanan. z plus = lebih dekat kamera, minus = ke belakang. Area bermain x -1,5 sampai 1,5 dan z -0,8 sampai 1,2. Jarak dua tokoh mengobrol 1,0 sampai 1,3. Lebar badan tokoh sekitar 0,75, jadi jangan lebih rapat dari 0,8. Di lorong, gang, dan jalan tokoh boleh datang dari z -8. `hadap`: nama tokoh, "kamera", atau derajat (0 ke kamera, 90 ke kanan layar).
 
@@ -89,7 +89,7 @@ Tanpa `kamera`, mesin menyutradarai sendiri. Bila diisi, tulis seluruh shot scen
 Ganti shot tiap 2 sampai 4 detik. Kamera diam paling banyak sepertiga.
 
 ## Lokasi
-RM1 dapur, RM2 ruang tamu, RM3 kamar Raka, RM4 teras, SK1 lorong, SK2 kelas XII IPS 3, SK3 kelas IPA 2, SK4 kantor kepala sekolah, SK5 tangga, SK6 kelas IPA 2 ramai (sinar sore dari jendela, murid latar), SK7 lorong sekolah ramai (murid latar), GG1 gang, GG2 pos ronda, GG3 gang sempit, GG4 pinggir jalan, NT1 trotoar malam, NT2 jalan gereja malam, NT3 trotoar siang, WR1 kedai, XX2 bingkai awan khayalan.
+RM1 dapur, RM2 ruang tamu, RM3 kamar Raka, RM4 teras, SK1 lorong, SK2 kelas XII IPS 3, SK3 kelas IPA 2, SK4 kantor kepala sekolah, SK5 tangga, SK6 kelas IPA 2 ramai (sinar sore dari jendela, murid latar), SK7 lorong sekolah ramai (murid latar), GG1 gang, GG2 pos ronda, GG3 gang sempit, GG4 pinggir jalan, NT1 trotoar malam, NT2 jalan gereja malam, NT3 trotoar siang, WR1 kedai, XX2 bingkai awan khayalan. Versi ramai dengan cahaya halus: RM5 dapur, RM6 ruang tamu, RM7 kamar, RM8 teras, GG5 gang, GG6 pos ronda, GG7 gang sempit, GG8 pinggir jalan, WR2 warung.
 
 Perabot: di RM1 meja makan ada di z -0,95, jadi tokoh berdiri di z -0,3 atau lebih. RM2 sofa: `"pos": [-0.5, -1.35], "duduk": true, "kursi": false`. GG2 bangku pos: `"pos": [-1.3, -1.9], "duduk": true, "kursi": false`. SK4 meja kantor di z -0,35, tokoh di z 0,4 atau lebih. Set berjarak dari garis kamera, jadi benda besar di depan z 1,5 akan menghalangi.
 

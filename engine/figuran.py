@@ -16,6 +16,20 @@ BARU = {
     "Murid Sinta": dict(dasar="Lala", kulit="#E0A46C", rambut="lala", cr="#2A1C14", t=.90, besar=1.0, kostum=dict(SEK_PA, rok=1, overall=None, bintang=None, celana="pendek")),
     "Murid Dodi": dict(dasar="Siswa", kulit="#A86A3A", rambut="darto", cr="#1E1612", t=1.04, panjang=1.05, kostum=dict(SEK_PA, lengan="panjang")),
 }
+# warga kampung baru untuk latar rumah, gang, pos ronda dan warung (lokasi_kampung.py)
+DASTER = dict(lengan="panjang", sarung=1, rok=1, sepatu="#8A3B2A")
+WARGA = {
+    "Warga Bu Tini": dict(dasar="Nadia", kulit="#C98A52", hijab="#C86A8A", hijab2="#E8B8C8", t=.9, gemuk=1.08, kostum=dict(DASTER, atas="#E8A23A", atas2="#B8402F", pola_a=5, bawah="#C8402F", bawah2="#7A2A2A", pola_b=5)),
+    "Warga Teh Ika": dict(dasar="Nadia", kulit="#E0A46C", hijab="#5A8AB8", hijab2="#A8C8E8", t=.92, kostum=dict(DASTER, atas="#F4F1E6", bawah="#2E4C7E", rok=1)),
+    "Warga Bi Enok": dict(dasar="Nadia", kulit="#B8783E", hijab="#2E6B4C", hijab2="#8FC8A0", t=.88, gemuk=1.1, kostum=dict(DASTER, atas="#7A5AA6", atas2="#E8C8F0", pola_a=5, bawah="#4A3A6A", bawah2="#E8B23A", pola_b=5)),
+    "Warga Bu Imas": dict(dasar="Nadia", kulit="#D59A62", hijab="#E8B23A", hijab2="#F4E2A8", t=.9, gemuk=1.06, kostum=dict(DASTER, atas="#2E8B6A", atas2="#F4F1E6", pola_a=5, bawah="#3A3A52")),
+    "Warga Pak Odang": dict(dasar="Warga Merah", kulit="#B07440", rambut="dimas", cr="#2A1E16", kumis="#1E1512", t=1.02, gemuk=1.1, kostum=dict(atas="#4E7A9A", kerah="#6A92B0", kancing=1, bawah="#7A3A2A", bawah2="#2A2420", pola_b=1, sarung=1, sepatu="#4A3222", peci=1)),
+    "Warga Aki Jaja": dict(dasar="Warga Merah", kulit="#C58A5A", rambut="beni", cr="#D8D2C8", kumis="#F0EBE2", calis="#E8E2D8", t=.95, bungkuk=.08, kostum=dict(atas="#F1ECE1", kerah="#F6F0E2", bawah="#3E6A8A", bawah2="#1E3A52", pola_b=1, sarung=1, sepatu="#4A3222", lengan="panjang", peci=1)),
+    "Warga Kang Dadan": dict(dasar="Warga Merah", kulit="#9A6236", rambut="raka", cr="#1E1612", t=1.0, kostum=dict(atas="#E8B23A", bawah="#2A2628", celana="panjang", sepatu="#3A2E28", sandal=1, topi="#2E4C7E")),
+    "Warga Ucup": dict(dasar="Anak Hijau", kulit="#B87A45", rambut="raka", cr="#1E1612", t=.72, besar=1.1, kostum=dict(atas="#C8402F", bawah="#2A2C40", celana="pendek", sepatu="#2E6FB8", sandal=1)),
+    "Warga Neng Rara": dict(dasar="Nadia", kulit="#D59A62", hijab="#F2A0B4", hijab2="#F8D8E0", t=.72, besar=1.1, kostum=dict(atas="#F4D06A", bawah="#E87A9A", sarung=1, rok=1, lengan="panjang", sepatu="#F4F1E6")),
+}
+BARU.update(WARGA)
 _siap = set()
 _cache = {}
 
@@ -30,6 +44,7 @@ def tokoh(nama):
 ISTI = ((-.325, .13, .09), (.325, .13, .09))
 PINGGANG = ((-.27, .10, .07), (.27, .10, .07))
 UCAP = ((-.24, .32, .30), (.325, .13, .09))
+MASAK = ((-.20, .40, .30), (.22, .42, .32))
 
 
 def _campur(a, b, w): return tuple(tuple(x + (y - x) * w for x, y in zip(p, q)) for p, q in zip(a, b))
@@ -45,6 +60,7 @@ def pose(u, x, z, yaw, t, ph, gaya="diri", duduk=False):
         for j in (0, 1): k = kaki[j].copy(); k[:3, 3] += mj * .10 * u; kaki[j] = k
     tg = ISTI
     if gaya == "pinggang": tg = PINGGANG
+    if gaya == "masak": tg = ((MASAK[0]), (.22 + .05 * math.sin(t * 3 + ph), .42, .32 + .05 * math.cos(t * 3 + ph)))
     if gaya == "ngobrol": tg = _campur(ISTI, UCAP, .5 + .5 * math.sin(t * 1.3 + ph))
     ngomong = gaya == "ngobrol" and math.sin(t * .7 + ph) > -.2
     kk = (t * .9 + ph * 3.1) % 4.3; kedip = 1. if kk < .12 else 0.
@@ -63,8 +79,8 @@ def kursi(A, x, z, yaw, c="#C98A48"):
 
 
 def pasang(A, daftar, t):
-    """daftar: (nama, x, z, hadap_derajat, gaya, duduk) per figuran."""
-    for k, (nama, x, z, hd, gaya, duduk) in enumerate(daftar):
-        o = tokoh(nama); y = math.radians(hd); ph = k * 1.7 + len(nama)
-        if duduk: mj = np.array([math.sin(y), math.cos(y)]) * -.20 * o.u; kursi(A, x + mj[0], z + mj[1], y)
+    """daftar: (nama, x, z, hadap_derajat, gaya, duduk[, pilihan]) per figuran. pilihan {"kursi": False} untuk duduk di bale atau bangku set."""
+    for k, (nama, x, z, hd, gaya, duduk, *lain) in enumerate(daftar):
+        o = tokoh(nama); y = math.radians(hd); ph = k * 1.7 + len(nama); pl = lain[0] if lain else {}
+        if duduk and pl.get("kursi", True): mj = np.array([math.sin(y), math.cos(y)]) * -.20 * o.u; kursi(A, x + mj[0], z + mj[1], y)
         o.pasang(A, pose(o.u, x, z, y, t, ph, gaya, duduk))

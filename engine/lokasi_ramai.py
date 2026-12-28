@@ -217,6 +217,8 @@ def _pohon_goyang(A, x, z, h, t):
 # cahaya per lokasi dan waktu: satu sumber hangat, bayangan tegas, latar sedikit buram
 def cahaya_ramai(kode, waktu, cah):
     w = waktu or "siang"
+    if kode in ("SK6", "SK7"):  # tiruan cahaya Blender: bayangan lembut, oklusi ambien, cahaya pantul hangat, ubin mengilap
+        cah.update(lembut=.012, ao=.6, pantul=.3, kilap_lantai=.45)
     if kode == "SK6":
         cah.update(arah=(-.80, .46, .28), terang=(1.24, 1.04, .80), bayang=(.50, .46, .56), kabut=(.93, .86, .74), jarak=60, langit=4, jari=5.0, blur=1.9,
                    lampu=[(-2.9, 1.5, z, .30, .20, .07, 2.6) for z in (-1.6, .4, 2.4)])

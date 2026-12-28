@@ -40,11 +40,24 @@ static float pola(int k,float u,float v,float s,float*dk,C3*sp,int*pk){
   case 21:{ /* belang */ return fr(v)<.5f;}
   } return 0;}
 
+/* bayangan lembut: cari penghalang, lalu lebar bayangan tepi sebanding jarak penghalang (seperti matahari berdiameter) */
+static const float PD[12][2]={{-.326f,-.406f},{-.840f,-.074f},{-.696f,.457f},{-.203f,.621f},{.962f,-.195f},{.473f,-.480f},{.519f,.767f},{.185f,-.893f},{.507f,.064f},{.896f,.412f},{-.322f,-.933f},{-.792f,-.598f}};
+static float bayang_lembut(const float*sm,int SMn,float su,float sv,float sz,float lem,float kb){
+  /* kb: bias kemiringan per texel (permukaan miring terhadap cahaya tidak membayangi dirinya sendiri) */
+  float db=0;int nk=0;float rs=7;
+  for(int k=0;k<12;k++){int iu=(int)(su+PD[k][0]*rs),iv=(int)(sv+PD[k][1]*rs);if(iu<0||iv<0||iu>=SMn||iv>=SMn)continue;float d=sm[iv*SMn+iu];if(d<sz-kb*rs){db+=d;nk++;}}
+  if(!nk)return 1;db/=nk;float pen=cl((sz-db)*lem,1.6f,8);float s=0,ws=0,st=pen*.5f;
+  for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){float wt=(3-abs(i))*(3-abs(j));float uu=su+i*st,vv=sv+j*st;int iu=(int)floorf(uu),iv=(int)floorf(vv);float v;float z=sz-kb*st*(abs(i)+abs(j));
+    if(iu<0||iv<0||iu>=SMn-1||iv>=SMn-1)v=1;else{float fu=uu-iu,fv=vv-iv;float A=sm[iv*SMn+iu]>=z,B=sm[iv*SMn+iu+1]>=z,C=sm[(iv+1)*SMn+iu]>=z,D=sm[(iv+1)*SMn+iu+1]>=z;v=A+(B-A)*fu+(C-A)*fv+(A-B-C+D)*fu*fv;}
+    s+=v*wt;ws+=wt;}
+  return s/ws;}
+
 typedef struct{float ex[3],R[9],f,cx,cy;}Cam;
 static int klip(const float in[3][9],float out[4][9],float zn){int n=0;for(int i=0;i<3;i++){const float*a=in[i],*b=in[(i+1)%3];int ia=a[2]>zn,ib=b[2]>zn;if(ia){memcpy(out[n++],a,36);}if(ia!=ib){float t=(zn-a[2])/(b[2]-a[2]);for(int k=0;k<9;k++)out[n][k]=a[k]+(b[k]-a[k])*t;n++;}}return n;}
 
 /* par: 0-2 arah cahaya, 3-5 warna terang, 6-8 warna bayangan, 9-11 kabut, 12 jarak kabut, 13 langit(0 siang,1 malam,2 senja,3 subuh,4 polos), 14 garis, 15 fokus, 16 bukaan, 17 benih,
-   18-20 titik tengah shadow, 21 jari shadow, 22 n lampu, 23.. lampu: x y z r g b radius */
+   18-20 titik tengah shadow, 21 jari shadow, 22 n lampu, 23.. lampu: x y z r g b radius (6 tempat),
+   65 lembut (tan sudut matahari, 0 = bayangan lama), 66 kuat AO, 67 cahaya pantul, 68 kilap lantai */
 int render(int W,int H,int S,int no,const float*M,const int*ob,const int*ms,const float*V,const float*N,const int*T,const float*mat,const float*cam,const float*par,const int*tx,const uint8_t*TX,uint8_t*out){
   int w=W*S,h=H*S,np=w*h; const float*R=cam+3;float f=cam[12]*h*.5f; /* cam: pos3, R9 (kanan,atas,belakang), f */
   size_t cap=1<<16,nt=0;Tri*tr=malloc(cap*sizeof(Tri));int*id=malloc(np*4);float*zb=malloc(np*4);
@@ -84,12 +97,13 @@ int render(int W,int H,int S,int no,const float*M,const int*ob,const int*ms,cons
     }}
   /* pewarnaan */
   C3*col=malloc((size_t)np*sizeof(C3));int8_t*nb=malloc((size_t)np*4);int nl=(int)par[22];int sky=(int)par[13];
+  const float LEM=par[65],KAO=par[66],PAN=par[67],KIL=par[68];uint8_t*lt=calloc(np,1);
   float lw=par[14]*S*H/1920.f;int e1=(int)(lw+.5f);if(e1<1)e1=1;
   float inf=1/f;
   for(int y=0;y<h;y++)for(int x=0;x<w;x++){int i=y*w+x;
     /* sampel adaptif: blok 2x2 dengan benda dan kedalaman sama cukup dihitung sekali; tepi dan tekstur tetap penuh */
     if(S==2&&((x|y)&1)){int j=(y&~1)*w+(x&~1);if(id[i]<0&&id[j]<0){col[i]=col[j];nb[i*4]=nb[i*4+1]=nb[i*4+2]=0;continue;}
-      if(id[i]>=0&&id[j]>=0&&tr[id[i]].o==tr[id[j]].o&&fabsf(zb[i]-zb[j])<.006f*zb[j]){int kp=(int)mat[tr[id[i]].o*16+6];if(kp==0){col[i]=col[j];memcpy(nb+i*4,nb+j*4,3);continue;}}}
+      if(id[i]>=0&&id[j]>=0&&tr[id[i]].o==tr[id[j]].o&&fabsf(zb[i]-zb[j])<.006f*zb[j]){int kp=(int)mat[tr[id[i]].o*16+6];if(kp==0){col[i]=col[j];memcpy(nb+i*4,nb+j*4,3);lt[i]=lt[j];continue;}}}
     float vx=(x+.5f-w*.5f)*inf,vy=-(y+.5f-h*.5f)*inf;
     float d[3]={R[0]*vx+R[3]*vy-R[6],R[1]*vx+R[4]*vy-R[7],R[2]*vx+R[5]*vy-R[8]};
     if(id[i]<0){float q=1/sqrtf(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);float e=d[1]*q;C3 c;float a=atan2f(d[0],-d[2]);float t=cl(e*1.6f,0,1);
@@ -115,15 +129,41 @@ int render(int W,int H,int S,int no,const float*M,const int*ob,const int*ms,cons
       float pn=(bn>an&&bn>cn)?vn(wx*5+7,wz*5):an>cn?vn(wz*5,wy*5):vn(wx*5,wy*5);float br=.972f+.056f*pn;
       float dt=nx*L[0]+ny*L[1]+nz*L[2];float sh=1;
       {float ox=wx+nx*.02f-SC[0],oy=wy+ny*.02f-SC[1],oz=wz+nz*.02f-SC[2];float su=(lx[0]*ox+lx[1]*oy+lx[2]*oz)*sk+SM*.5f-.5f,sv=(ly[0]*ox+ly[1]*oy+ly[2]*oz)*sk+SM*.5f-.5f,sz=-(L[0]*ox+L[1]*oy+L[2]*oz)-.012f;
-        int iu=(int)floorf(su),iv=(int)floorf(sv);if(iu>0&&iv>0&&iu<SM-2&&iv<SM-2){float fu=su-iu,fv=sv-iv;float a=sm[iv*SM+iu]>=sz,b=sm[iv*SM+iu+1]>=sz,c2=sm[(iv+1)*SM+iu]>=sz,e=sm[(iv+1)*SM+iu+1]>=sz;sh=a+(b-a)*fu+(c2-a)*fv+(a-b-c2+e)*fu*fv;sh=ss(.2f,.8f,sh);}}
+        int iu=(int)floorf(su),iv=(int)floorf(sv);if(iu>0&&iv>0&&iu<SM-2&&iv<SM-2){if(LEM>0){{float cd=fabsf(dt),tn=sqrtf(fmaxf(1-cd*cd,0))/fmaxf(cd,.15f);sh=bayang_lembut(sm,SM,su,sv,sz,LEM*sk,cl(tn,0,6)/sk*1.2f+.0015f);}sh=ss(.02f,.98f,sh);}else{float fu=su-iu,fv=sv-iv;float a=sm[iv*SM+iu]>=sz,b=sm[iv*SM+iu+1]>=sz,c2=sm[(iv+1)*SM+iu]>=sz,e=sm[(iv+1)*SM+iu+1]>=sz;sh=a+(b-a)*fu+(c2-a)*fv+(a-b-c2+e)*fu*fv;sh=ss(.2f,.8f,sh);}}}
       float lit=ss(.0f,.13f,dt)*sh,hi=ss(.55f,.68f,dt)*sh;
       float hm=.95f+.07f*ny;float lr=par[6]+(par[3]-par[6])*lit+.05f*hi,lg=par[7]+(par[4]-par[7])*lit+.05f*hi,lb=par[8]+(par[5]-par[8])*lit+.04f*hi;
+      lt[i]=(uint8_t)(lit*255);if(PAN>0){float pb=PAN*(1-lit)*(.55f-.45f*ny);lr+=par[3]*pb*.62f;lg+=par[4]*pb*.50f;lb+=par[5]*pb*.36f;}
       for(int e=0;e<nl;e++){const float*l=par+23+e*7;float ax=l[0]-wx,ay=l[1]-wy,az=l[2]-wz;float r=sqrtf(ax*ax+ay*ay+az*az)+1e-4f;float g=cl(1-r/l[6],0,1);g*=g;float t=ss(-.25f,.45f,(nx*ax+ny*ay+nz*az)/r)*g;lr+=l[3]*t;lg+=l[4]*t;lb+=l[5]*t;}
       c.r*=lr*hm*br;c.g*=lg*hm*br;c.b*=lb*hm*br;
       if(fl&16){float rm=ss(.62f,.86f,1-nv)*ss(-.1f,.5f,dt+.25f*ny)*(.35f+.65f*sh)*.42f;c.r+=(par[3]*.98f-c.r)*rm;c.g+=(par[4]*.94f-c.g)*rm;c.b+=(par[5]*.82f-c.b)*rm;}
       if(mt[11]>0){float hx=L[0]-d[0]*dl,hy=L[1]-d[1]*dl,hz=L[2]-d[2]*dl;float g=1/sqrtf(hx*hx+hy*hy+hz*hz);float s=ss(.93f,.97f,(nx*hx+ny*hy+nz*hz)*g)*sh*mt[11];c.r+=(1-c.r)*s;c.g+=(1-c.g)*s;c.b+=(1-c.b)*s;}
       float fg=1-expf(-dep/par[12]);fg*=fg;c.r+=(par[9]-c.r)*fg;c.g+=(par[10]-c.g)*fg;c.b+=(par[11]-c.b)*fg;}
     col[i]=c;}
+  /* oklusi ambien layar: sudut, celah dan kaki yang menempel lantai jadi lebih gelap, seperti cahaya pantul yang terhalang */
+  if(KAO>0){float*oc=malloc((size_t)np*4);const int DX[8]={1,-1,0,0,1,-1,1,-1},DY[8]={0,0,1,-1,1,1,-1,-1};
+    memset(oc,0,(size_t)np*4);for(int y=0;y<h;y+=S)for(int x=0;x<w;x+=S){int i=y*w+x;if(id[i]<0)continue;float dep=1/zb[i];float Rw=.30f;float rp=Rw*f/dep;if(rp<2)continue;if(rp>90)rp=90;float o=0;
+      for(int k=0;k<8;k++)for(int s2=1;s2<=2;s2++){float t=rp*(s2==1?.45f:1.f)*(k>3?.7071f:1.f);int a=x+(int)(DX[k]*t),b=y+(int)(DY[k]*t);if(a<0||b<0||a>=w||b>=h)continue;int j=b*w+a;if(id[j]<0)continue;float d2=1/zb[j];float dd=dep-d2;if(dd>.015f&&dd<Rw*2.2f)o+=cl(dd/Rw,0,1)*(1-cl((dd-Rw)/(Rw*1.2f),0,1));}
+      float ov=cl(o/16*1.6f,0,1);for(int a=0;a<S&&y+a<h;a++)for(int b=0;b<S&&x+b<w;b++)oc[i+a*w+b]=ov;}
+    for(int i=0;i<np;i++)if(oc[i]>0){float a=1-KAO*oc[i]*(1-.65f*lt[i]/255.f);col[i].r*=a;col[i].g*=a*.985f;col[i].b*=a*.97f;}
+    free(oc);}
+  /* pantulan lantai mengilap (pantulan ruang layar): benda dan cahaya terang memantul samar di ubin */
+  if(KIL>0){C3*cp=malloc((size_t)np*sizeof(C3));memcpy(cp,col,(size_t)np*sizeof(C3));
+    for(int y=0;y<h;y+=S)for(int x=0;x<w;x+=S){int i=y*w+x;if(id[i]<0||nb[i*4+1]<112)continue;float dep=1/zb[i];
+      float vx=(x+.5f-w*.5f)*inf,vy=-(y+.5f-h*.5f)*inf;float d[3]={R[0]*vx+R[3]*vy-R[6],R[1]*vx+R[4]*vy-R[7],R[2]*vx+R[5]*vy-R[8]};
+      float wy=cam[1]+d[1]*dep;if(wy>.03f||wy<-.03f)continue;float dl=1/sqrtf(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);float r[3]={d[0]*dl,-d[1]*dl,d[2]*dl};float nv=-d[1]*dl;
+      float P0[3]={cam[0]+d[0]*dep,wy,cam[2]+d[2]*dep};float tt=.06f;C3 hc;int hit=0;
+      for(int st=0;st<18&&!hit;st++){float P[3]={P0[0]+r[0]*tt,P0[1]+r[1]*tt,P0[2]+r[2]*tt};float dx=P[0]-cam[0],dy=P[1]-cam[1],dz=P[2]-cam[2];
+        float cx=R[0]*dx+R[1]*dy+R[2]*dz,cy=R[3]*dx+R[4]*dy+R[5]*dz,cz=-(R[6]*dx+R[7]*dy+R[8]*dz);if(cz<.06f)break;
+        int sx=(int)(w*.5f+cx*f/cz),sy=(int)(h*.5f-cy*f/cz);if(sx<0||sy<0||sx>=w||sy>=h)break;int j=sy*w+sx;
+        if(id[j]>=0&&mat[tr[id[j]].o*16+12]>.99f){float dj=1/zb[j];if(cz>dj+.01f&&cz-dj<.25f+tt*.08f){float t0=tt/1.28f,t1=tt;int jj=j;
+          for(int bs=0;bs<6;bs++){float tm=(t0+t1)*.5f;float Q[3]={P0[0]+r[0]*tm,P0[1]+r[1]*tm,P0[2]+r[2]*tm};float ex=Q[0]-cam[0],ey=Q[1]-cam[1],ez=Q[2]-cam[2];
+            float qx=R[0]*ex+R[1]*ey+R[2]*ez,qy=R[3]*ex+R[4]*ey+R[5]*ez,qz=-(R[6]*ex+R[7]*ey+R[8]*ez);int ax=(int)(w*.5f+qx*f/qz),ay=(int)(h*.5f-qy*f/qz);
+            if(qz<.06f||ax<0||ay<0||ax>=w||ay>=h)break;int k2=ay*w+ax;if(id[k2]>=0&&mat[tr[id[k2]].o*16+12]>.99f&&qz>1/zb[k2]+.005f){t1=tm;jj=k2;}else t0=tm;}
+          tt=t1;hc=cp[jj];hit=1;break;}}
+        tt*=1.28f;}
+      if(!hit)continue;float fr=KIL*(.18f+.82f*powf(1-cl(nv,0,1),4))*(1-ss(.2f,1.4f,tt));
+      for(int a=0;a<S&&y+a<h;a++)for(int b=0;b<S&&x+b<w;b++){int k=i+a*w+b;if(id[k]<0||nb[k*4+1]<112)continue;col[k].r+=(hc.r-col[k].r)*fr;col[k].g+=(hc.g-col[k].g)*fr;col[k].b+=(hc.b-col[k].b)*fr;}}
+    free(cp);}
   /* garis tinta */
   float*eg=calloc(np,4);
   for(int y=0;y<h;y++)for(int x=0;x<w;x++){int i=y*w+x;int q0=id[i];if(q0<0)continue;if(x>e1&&y>e1&&x<w-e1-1&&y<h-e1-1&&id[i-e1-1]==q0&&id[i+e1+1]==q0&&id[i-(e1+1)*w]==q0&&id[i+(e1+1)*w]==q0)continue;const float*mt=mat+tr[q0].o*16;int g=(int)mt[10];if((int)mt[8]&4)continue;float dep=1/zb[i];int e=e1;float vary=vn(x*.012f/S,y*.012f/S);if(vary>.66f)e=e1+ (S>1);float s=0;
@@ -141,4 +181,4 @@ int render(int W,int H,int S,int no,const float*M,const int*ob,const int*ms,cons
     for(int y=0;y<H;y++)for(int x=0;x<W;x++){int i=y*W+x;float co=cl((iff-ld[i])*par[15]*par[16],0,1);if(co<=.01f)continue;float X=cl((x+.5f)/q-.5f,0,a-1.001f),Y=cl((y+.5f)/q-.5f,0,b-1.001f);int ix=(int)X,iy=(int)Y;float fx=X-ix,fy=Y-iy;C3 c={0,0,0};float s=0;for(int e=0;e<4;e++){int j=(iy+(e>>1))*a+ix+(e&1);float g=((e&1)?fx:1-fx)*((e>>1)?fy:1-fy);c.r+=m[j].r*g;c.g+=m[j].g*g;c.b+=m[j].b*g;s+=mw[j]*g;}s=1/(s+1e-9f);co=ss(0,1,co);lo[i].r+=(c.r*s-lo[i].r)*co;lo[i].g+=(c.g*s-lo[i].g)*co;lo[i].b+=(c.b*s-lo[i].b)*co;}
     free(m);free(m2);free(mw);free(mw2);}
   for(int y=0;y<H;y++)for(int x=0;x<W;x++){int i=y*W+x;float u=(x-W*.5f)/W,v=(y-H*.5f)/H;float vg=1-.16f*(u*u*1.2f+v*v);float gr=(h2(x+(int)par[17]*31,y)-.5f)*.012f;out[i*3]=(uint8_t)(cl(lo[i].r*vg+gr+.008f,0,1)*255);out[i*3+1]=(uint8_t)(cl(lo[i].g*vg+gr+.004f,0,1)*255);out[i*3+2]=(uint8_t)(cl(lo[i].b*vg+gr+.004f,0,1)*255);}
-  free(tr);free(id);free(zb);free(sm);free(NM);free(wv);free(col);free(nb);free(eg);free(lo);free(ld);return (int)nt;}
+  free(tr);free(id);free(zb);free(sm);free(NM);free(wv);free(col);free(nb);free(eg);free(lt);free(lo);free(ld);return (int)nt;}

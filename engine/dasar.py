@@ -238,7 +238,8 @@ def render(ad, kam, cahaya, W, H, ss=2):
     cam = np.array([*p, *r, *u, *b, 1 / np.tan(np.radians(kam["fov"]) / 2)], np.float32)
     L = np.array(cahaya["arah"], float); L /= np.linalg.norm(L); lp = cahaya.get("lampu", [])[:6]
     par = np.array([*L, *cahaya["terang"], *cahaya["bayang"], *cahaya["kabut"], cahaya.get("jarak", 40), cahaya.get("langit", 4), 1.15, kam.get("fokus", 3), kam.get("bukaan", 0),
-                    kam.get("benih", 0), *cahaya.get("pusat", (0, .8, 0)), cahaya.get("jari", 5.), len(lp), *[x for l in lp for x in l]], np.float32)
+                    kam.get("benih", 0), *cahaya.get("pusat", (0, .8, 0)), cahaya.get("jari", 5.), len(lp), *[x for l in lp for x in l], *[0.] * (7 * (6 - len(lp))),
+                    cahaya.get("lembut", 0.), cahaya.get("ao", 0.), cahaya.get("pantul", 0.), cahaya.get("kilap_lantai", 0.)], np.float32)
     out = np.empty((H, W, 3), np.uint8); f = lambda a: np.ascontiguousarray(a).ctypes.data_as(ctypes.c_void_p)
     M = np.array(ad.M, np.float32); ob = np.array(ad.ob, np.int32); mt = np.array(ad.mt, np.float32)
     _L.render(W, H, ss, len(ob), f(M), f(ob), f(d["ms"]), f(d["V"]), f(d["N"]), f(d["T"]), f(mt), f(cam), f(par), f(d["tx"]), f(d["TX"]), f(out))

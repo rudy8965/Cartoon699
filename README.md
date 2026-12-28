@@ -31,6 +31,8 @@ python3 engine/render.py film video/terkunci-di-kelas-ipa-dua/film.json --batas 
 - `uji`: membuat lembar gambar cepat untuk diperiksa.
 - `film`: render penuh. Ulangi perintah yang sama sampai muncul SELESAI.
 
-## Catatan
+## Benda dan efek suara tambahan
 
-`film.json` video pertama memakai dua benda (`sepatu`, `sampah`) dan efek suara per adegan yang ditambahkan di salinan kerja mesin saat render, dan salinan itu tidak tersimpan. Mesin di repo ini masih versi asli skill, jadi `cek` akan menandai dua benda itu sampai keduanya ditambahkan ke `engine/benda.py`.
+- Benda `sepatu`: sepatu bola merah dengan sol berpul. Pilihan `"mangap": true` membuat sol depannya terbuka.
+- Benda `sampah`: tumpukan kecil sampah di lantai (bola kertas, bungkus jajan, gelas plastik, sobekan kertas), bentuknya acak tetapi tetap sama di setiap render. Pilihan `"isi"` mengatur jumlahnya.
+- Efek suara per adegan lewat kunci `suara` di tiap scene, misalnya `"suara": [{"t": "b9+1.0", "jenis": "gedor"}]`. Pilihan jenis: `kunci`, `tutup_pintu`, `pintu`, `gedor`, `toa`, `sapu`, `tulis`, `kertas`, `kursi`, `ketuk`, `langkah`, `pop`, `desir`. `kuat` (bawaan 1) mengatur kerasnya. Semua efek dibuat dengan sintesis sendiri, tanpa suara derak api.

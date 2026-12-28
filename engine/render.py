@@ -61,6 +61,8 @@ def muat(path):
                 except KeyError: e.append(q + f"aksi untuk tokoh '{a['tokoh']}' tidak dikenal"); continue
                 if a["tokoh"] not in ada: e.append(q + f"aksi untuk {a['tokoh']} yang tidak ada di scene")
             if a.get("jenis") not in GESTUR and a.get("jenis") not in ("jalan", "lari", "hadap", "lihat", "lompat", "emosi", "berdiri", "ambil", "beri", "taruh", "mundur"): e.append(q + f"aksi '{a.get('jenis')}' tidak dikenal")
+        for x in s.get("suara", []):
+            if x.get("jenis") not in Sr.EFEK: e.append(q + f"efek suara '{x.get('jenis')}' tidak dikenal (pilihan: {', '.join(Sr.EFEK)})")
         for b in s.get("benda", []):
             if b.get("jenis") not in Bd.JENIS: e.append(q + f"benda '{b.get('jenis')}' tidak dikenal (pilihan: {', '.join(Bd.JENIS)})")
     if e: raise Salah("\n".join("- " + x for x in e))
@@ -96,6 +98,7 @@ class Scene:
             else: tut = max(tut, a["_t"] + .8)
         s.D = float(d["durasi"]) if d.get("durasi") else max(s.br_akhir + float(d.get("jeda_akhir", .55)), tut, 1.6); s.D = max(s.D, s.br_akhir + .1)
         s.Df = s.D + (KARTU if s.akhir else 0); s.N = int(round(s.Df * FPS)); s.n_isi = int(round(s.D * FPS)); s.nm = nm; s._tokoh(d, pp); s._benda(d); s._akting(); s._kamera(d)
+        s.sfx = [(s.waktu(x.get("t", 0)), x) for x in d.get("suara", [])]  # efek suara per adegan, waktu diperiksa sejak awal
 
     def waktu(s, t):
         """Angka detik, atau 'b7' awal baris 7, 'b7e' akhir baris 7, boleh +/- detik."""
@@ -422,6 +425,7 @@ def campur(f, ss, out):
                 for t, k in P.langkah: taruh(fx, t0 + t, Sr.langkah(.42 * k * (1.5 if k == 1 else 1), r)) if t < s.D else None
                 for t, g, _ in P.gest: taruh(fx, t0 + t + .05, Sr.pop() if g == "kaget" else Sr.desir(r)) if g in ("kaget", "tunjuk", "lambai", "sorak", "marah", "menyapu") else None
             for t, j in getattr(s, "efek", []): taruh(fx, t0 + t, Sr.ketuk(r) if j == "ketuk" else Sr.desir(r))
+            for t, x in s.sfx: taruh(fx, t0 + t, Sr.efek(x["jenis"], r, x.get("kuat", 1)))
         t0 += s.N / FPS
     mu = Sr.musik(n, f.get("musik", "ceria"), r); e = np.convolve(np.abs(vo[::480]), np.ones(40) / 40, "same"); dk = np.interp(np.arange(n), np.arange(len(e)) * 480, 1 - .62 * np.clip(e / .03, 0, 1)); mu *= dk; q = min(n, int(1.2 * Sr.SR)); mu[-q:] *= np.linspace(1, 0, q)
     x = vo + fx * (.55 + .45 * dk) + mu; x = np.tanh(x * 1.1) / 1.1; tmp = str(out) + ".f32"; x.astype(np.float32).tofile(tmp)

@@ -126,7 +126,8 @@
     {
      "id": "sepatu",
      "jenis": "sepatu",
-     "di": "Dimas:kanan"
+     "di": "Dimas:kanan",
+     "mangap": true
     }
    ],
    "aksi": [

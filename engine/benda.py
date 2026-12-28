@@ -2,7 +2,8 @@
 from dasar import *
 # jenis: (dua tangan?, tinggi pegangan dari alas)
 JENIS = {"rantang": (0, .36), "buku": (0, .12), "rapor": (0, .12), "kertas": (0, .13), "surat": (0, .10), "amplop": (0, .06), "hp": (0, .07), "sapu": (0, .72), "ember": (0, .30), "kotak": (1, .11), "kado": (1, .11), "piring": (1, .02), "gelas": (0, .06), "centong": (0, .10),
-         "tas": (0, .38), "tas_seblak": (0, .40), "payung": (0, .06), "piala": (1, .10), "bola": (1, .14), "toa": (0, .05), "bantal": (1, .14), "kunci": (0, .02), "uang": (0, .05), "bunga": (0, .10), "senter": (0, .05), "kardus": (1, .16), "bintang": (0, .06), "kipas": (1, .06), "mangkuk": (1, .05), "pulpen": (0, .05)}
+         "tas": (0, .38), "tas_seblak": (0, .40), "payung": (0, .06), "piala": (1, .10), "bola": (1, .14), "toa": (0, .05), "bantal": (1, .14), "kunci": (0, .02), "uang": (0, .05), "bunga": (0, .10), "senter": (0, .05), "kardus": (1, .16), "bintang": (0, .06), "kipas": (1, .06), "mangkuk": (1, .05), "pulpen": (0, .05),
+         "sepatu": (0, .19), "sampah": (0, .0)}
 
 
 def pasang(A, jenis, M, d):
@@ -53,6 +54,49 @@ def pasang(A, jenis, M, d):
     elif jenis == "bintang": T(poligon(bintang(.09)[::-1], .02), G(0, .07, 0), w or "#F2BE22")
     elif jenis == "kipas": T(tabung(.10, .09, .03, 18), I(), "#E9E4D8"); T(tabung(.014, .014, .18, 8), G(0, .03, 0), "#B9B4AA", 1); T(cincin(.14, .008, 26, 6), G(0, .30, .02), "#B9B4AA", 1); [T(kotak(.055, .12, .008, .003, 1), G(0, .30, .02) @ RZ(i * 2.094 + d.get("_t", 0) * 14) @ G(0, .065, 0) @ RY(.4), w or "#4E8FC0", 2) for i in range(d.get("baling", 3))]
     elif jenis == "pulpen": T(tabung(.008, .008, .15, 8), I(), w or "#2F5FC8")
+    elif jenis == "sepatu": _sepatu(lambda m, X, c, k=0, **kw: T(m, RY(np.pi / 2) @ S(1.3) @ G(0, 0, .085) @ X, c, k, **kw), w, d)  # memanjang ke samping, dipegang di kerah tumit
+    elif jenis == "sampah": _sampah(T, d)
+
+
+def _sepatu(T, w, d):
+    """Sepatu bola mainan: sol hitam berpul, badan merah, lis putih, kilat kuning. d["mangap"]: sol depan terbuka."""
+    c = w or "#D8392E"; sol = d.get("sol", "#26221F"); q = np.pi / 2; buka = .42 if d.get("mangap") else 0.
+    T(kotak(.112, .026, .17, .010, 2), G(0, .013, -.06), sol, 0)  # sol belakang
+    for z in (-.12, -.07, -.02): [T(tabung(.009, .007, .014, 8), G(x, -.012, z), "#E8E4DA", 1) for x in (-.035, .035)]
+    H = G(0, .026, .025) @ RX(buka)  # engsel sol depan
+    T(kotak(.112, .026, .12, .010, 2), H @ G(0, -.013, .058), sol, 0)
+    for z in (.03, .085): [T(tabung(.007, .009, .014, 8), H @ G(x, -.026, z) @ RX(np.pi), "#E8E4DA", 1) for x in (-.035, .035)]
+    if buka:
+        T(kotak(.096, .006, .11, .003), G(0, .026, .08), "#3A1414", 2, flag=TANPA_BAYANG)  # bagian dalam yang terlihat
+        [T(kotak(.010, .012, .006), G(x, .02, .133), "#F2EDE0", 3) for x in (-.03, -.01, .01, .03)]  # jahitan putus
+    R = tuple((y, w2, h, 2.6, -h) for y, w2, h in ((-.148, .030, .040), (-.135, .047, .054), (-.085, .052, .055), (-.025, .052, .047), (.035, .052, .038), (.095, .048, .029), (.130, .036, .021), (.149, .012, .010)))
+    T(loft(R, 28, 3), G(0, .033, 0) @ RX(q), c, 4)  # badan: tumit tinggi, landai ke ujung
+    T(kotak(.110, .014, .295, .006, 1), G(0, .031, 0), "#F4F1E8", 5)  # lis putih atas sol
+    T(bola(.034, .010, .050, 16, 6), G(0, .140, -.090), "#3A1414", 6, flag=TANPA_GARIS)  # lubang kaki
+    T(cincin(.040, .009, 22, 6), G(0, .138, -.090) @ RX(q) @ S(1, 1.35, 1), gelap_(c), 6)  # kerah empuk
+    T(kotak(.05, .012, .05, .008, 2), G(0, .142, -.052) @ RX(.35), "#F4F1E8", 7)  # lidah
+    for z in (-.028, -.008, .012, .032): T(kotak(.058, .008, .011, .003), G(0, .131 - .3 * (z + .025), z) @ RX(.3), "#F4F1E8", 7)  # tali
+    k = ((-.035, .03), (.0, .03), (-.012, .0), (.03, -.03), (-.004, -.002), (.012, .025))
+    for sx in (-1, 1): T(poligon(tuple((sx * a, b) for a, b in k)[::sx], .004), G(sx * .0545, .060, -.03) @ RY(sx * q) @ S(1.0), "#F2BE22", 8, flag=TANPA_GARIS)
+
+
+def _sampah(T, d):
+    """Tumpukan sampah kecil di lantai: bola kertas remas, bungkus jajan, gelas plastik, sobekan kertas. Acak tetap per benda."""
+    r = np.random.default_rng(d["_n"] * 7 + 3); n = int(d.get("isi", r.integers(5, 8))); BUNGKUS = ("#E63B2E", "#F2BE22", "#2F9E5B", "#2F6FB8", "#8E44AD", "#F28C28")
+    for k in range(n):
+        a = r.uniform(0, 2 * np.pi); j = float(np.sqrt(r.uniform(0, 1)) * .17); x, z = round(j * np.cos(a), 3), round(j * np.sin(a), 3); y = round(float(r.uniform(0, 2 * np.pi)), 2); m = k % 4 if k < 4 else int(r.integers(0, 4))
+        if m == 0:  # bola kertas remas
+            s = round(float(r.uniform(.028, .042)), 3); c = ("#F7F4E9", "#EDE6D2", "#DDE7F2", "#FCE38A", "#F7B6C8")[int(r.integers(0, 5))]
+            T(loft(((-s, .002, .002, 2., 0.), (-s * .6, s * .85, s * .8, 2., 0.), (0., s, s * .95, 2., 0.), (s * .6, s * .8, s * .85, 2., 0.), (s, .002, .002, 2., 0.)), 14, 2, True, .22, 5), G(x, s * .9, z) @ RY(y) @ RZ(.7), c, 1 + k)
+        elif m == 1:  # bungkus jajan
+            c = BUNGKUS[int(r.integers(0, len(BUNGKUS)))]; T(kotak(.085, .008, .05, .003, 1), G(x, .004, z) @ RY(y) @ RZ(.08), c, 1 + k)
+            T(kotak(.03, .009, .052), G(x, .0045, z) @ RY(y) @ G(-.04, 0, 0), "#C9CCD0", 1 + k, kilap=.6)
+            T(kotak(.026, .002, .03), G(x, .0095, z) @ RY(y) @ G(.012, 0, 0), "#FFFFFF", 10 + k, flag=TANPA_BAYANG | TANPA_GARIS)
+        elif m == 2:  # gelas plastik terguling
+            T(tabung(.022, .030, .085, 14), G(x, .028, z) @ RY(y) @ RZ(np.pi / 2), "#E7F1F5", 1 + k, kilap=.7, alfa=.85); T(cincin(.030, .003, 14, 5), G(x, .028, z) @ RY(y) @ G(-.085, 0, 0) @ RY(np.pi / 2), "#BFD3DC", 10 + k)
+        else:  # sobekan kertas
+            c = ("#F7F4E9", "#FCE38A", "#F7B6C8", "#B8E1F2")[int(r.integers(0, 4))]; p = tuple((round(float(.04 * np.cos(u) * r.uniform(.6, 1.1)), 3), round(float(.03 * np.sin(u) * r.uniform(.6, 1.1)), 3)) for u in np.linspace(0, 2 * np.pi, 7, endpoint=False))
+            T(poligon(p[::-1], .002), G(x, .002, z) @ RY(y) @ RX(-np.pi / 2), c, 1 + k, flag=TANPA_GARIS)
 
 
 def gelap_(c): return tuple(x * .65 for x in warna(c))
